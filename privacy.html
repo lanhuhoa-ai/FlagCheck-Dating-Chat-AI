@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · FlagCheck</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a class="brand" href="index.html"><img src="assets/apple-touch-icon.png" alt="">FlagCheck</a>
+    <div class="nav-links"><a href="index.html">Home</a><a href="terms.html">Terms</a><a href="support.html">Support</a></div>
+  </nav>
+
+  <main class="legal">
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective date: December 18, 2026</p>
+
+    <div class="summary">
+      <p><strong>The short version.</strong> FlagCheck: Dating Chat AI ("FlagCheck", "the app", "we") has no accounts and no cloud database. Your history stays on your iPhone. To analyze a chat, the app blacks out common identifiers on your device and then sends the redacted screenshot or text through our server to an AI model. We do not store that content, show ads, or track you.</p>
+    </div>
+
+    <h2>1. What stays on your iPhone</h2>
+    <ul>
+      <li>The people ("dossiers") you create, including the name or nickname you type.</li>
+      <li>The results of your scans and your scan history.</li>
+      <li>Your onboarding answers and app settings.</li>
+    </ul>
+    <p>This information is stored locally in the app. We cannot see it and it is not uploaded to us. Original screenshots are not saved by the app at all. If your iPhone is included in an iCloud or computer backup, Apple may include the app's local data in that backup under your Apple settings.</p>
+
+    <h2>2. What leaves your iPhone when you run a scan</h2>
+    <table>
+      <tr><th>What is sent</th><th>Why</th></tr>
+      <tr><td>The redacted screenshot(s) or the pasted text you chose to scan</td><td>So the AI model can analyze the conversation or profile</td></tr>
+      <tr><td>The scan type (chat or profile)</td><td>So the analysis fits the material</td></tr>
+      <tr><td>Non-identifying context about previous scans of the same person: the platform you selected, how many scans exist, the average score and the most recent verdict</td><td>So the analysis can take earlier results into account</td></tr>
+    </table>
+    <p>The name you give a dossier is never sent.</p>
+
+    <h2>3. On-device redaction and its limits</h2>
+    <p>Before a screenshot is sent, the app uses Apple's on-device text recognition to find and black out phone numbers, email addresses, @handles and text in the contact header at the top of the screen. For pasted text, phone numbers, email addresses and @handles are replaced with "[redacted]". A stricter setting is available in Settings.</p>
+    <p>Please understand two things:</p>
+    <ul>
+      <li><strong>The rest of the conversation is sent.</strong> Redaction removes identifiers, not the messages themselves. Message content can include personal or sensitive details about you and the other person.</li>
+      <li><strong>Redaction is automatic and can miss things</strong>, for example names written inside a message, stylized text, or faces in photos. The app shows you the redacted screenshot before you send it. If you see something you do not want to share, do not send it; crop the screenshot or use the stricter setting.</li>
+    </ul>
+    <p>The app asks for your consent before your first scan.</p>
+
+    <h2>4. Who processes scan content</h2>
+    <ul>
+      <li><strong>Our server</strong>, hosted on Cloudflare Workers, receives the redacted content, forwards it to the AI provider and returns the result. It does not store or log the content of your scans. Like any internet service, Cloudflare processes technical data such as your IP address in order to deliver the request.</li>
+      <li><strong>Anthropic</strong>, the provider of the Claude AI model, processes the redacted content to generate the analysis. Anthropic handles this data under its own terms and privacy policy, which may include retaining it for a limited period for safety and legal purposes. See <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>.</li>
+    </ul>
+    <p>We do not sell your data, share it for advertising, or use it to build a profile of you. We do not use third-party analytics or advertising SDKs.</p>
+
+    <h2>5. Purchases</h2>
+    <p>Subscriptions are sold and billed by Apple through the App Store. We do not receive your payment details. The app checks your subscription status with Apple on your device.</p>
+
+    <h2>6. Other people's information</h2>
+    <p>Conversations involve someone else. Only scan conversations you are part of, or profiles you were shown in the normal use of a dating service. Do not use FlagCheck to identify, monitor, harass or expose anyone. See the <a href="terms.html">Terms of Use</a>.</p>
+
+    <h2>7. Deleting your data</h2>
+    <ul>
+      <li>In the app: Settings, then <strong>Wipe All Local Data</strong>, deletes every dossier and scan.</li>
+      <li>Deleting the app removes all of its local data.</li>
+    </ul>
+    <p>Because we do not hold your scan history or identify you, we have nothing on our server to look up or delete on request. For content processed by Anthropic, Anthropic's policy applies.</p>
+
+    <h2>8. Age</h2>
+    <p>FlagCheck is for adults aged 18 and over. It is not directed at children, and we do not knowingly process children's data.</p>
+
+    <h2>9. International processing</h2>
+    <p>Our service providers may process scan content in the United States and other countries, which may have different data-protection laws from your own.</p>
+
+    <h2>10. Your rights</h2>
+    <p>Depending on where you live, you may have rights to access, correct or delete personal data, or to object to its processing. Since we do not keep data that identifies you, most requests are answered by the controls in section 7. You can still contact us with any question or request.</p>
+
+    <h2>11. Changes</h2>
+    <p>If this policy changes, we will update this page and the effective date. Significant changes will also be noted in the app or its release notes.</p>
+
+    <h2>12. Contact</h2>
+    <p>Questions about privacy: <a href="mailto:lnh.creativestudio@gmail.com">lnh.creativestudio@gmail.com</a></p>
+  </main>
+
+  <footer>
+    <div class="links"><a href="index.html">Home</a><a href="terms.html">Terms of Use</a><a href="support.html">Support</a></div>
+    <p>© 2026 LNH</p>
+  </footer>
+</div>
+</body>
+</html>
