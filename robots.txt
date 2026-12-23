@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lanhuhoa-ai.github.io/FlagCheck-Dating-Chat-AI/sitemap.xml

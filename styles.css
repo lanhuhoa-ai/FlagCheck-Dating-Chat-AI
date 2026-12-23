@@ -123,3 +123,12 @@ footer a { color: var(--muted); }
   .bubble.one { left: 0; }
   .hero { padding-top: 24px; }
 }
+
+/* store buttons */
+.store { display: inline-flex; flex-direction: column; justify-content: center; min-width: 190px; padding: 10px 26px 12px; border-radius: 16px; background: #fff; color: #0d0d17; font-weight: 800; font-size: 1.3rem; line-height: 1.15; text-decoration: none; transition: transform 0.15s ease; }
+.store small { font-size: 0.72rem; font-weight: 600; opacity: 0.7; }
+.store:hover { transform: translateY(-2px); }
+.note a { color: var(--pink); }
+.get { text-align: center; }
+.get .sub { margin-left: auto; margin-right: auto; }
+.cta-row.center { justify-content: center; }
