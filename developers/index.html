@@ -72,6 +72,7 @@ main>section:first-child{border-top:0;margin-top:0;padding-top:0}
     <b>Build</b>
     <a href="#context">Match context</a>
     <a href="#theming">Theming and options</a>
+    <a href="builder.html">Visual builder</a>
     <a href="#experience">What members see</a>
     <a href="#events">Events</a>
     <a href="#testing">Test and go live</a>
@@ -130,6 +131,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
     <tr><th>Key</th><th>Use it for</th><th>Behavior</th></tr>
     <tr><td><code>fc_test_…</code></td><td>Development and CI</td><td>Returns the same sample result every time. Never calls the AI model. Never charged.</td></tr>
     <tr><td><code>fc_live_…</code></td><td>Production</td><td>Real analysis. Your first 1,000 scans are free.</td></tr>
+    <tr><td><code>fc_admin_…</code></td><td>The visual builder only</td><td>Saves how the agent looks and sounds. Never put it in an app.</td></tr>
   </table></div>
   <h3>Requirements</h3>
   <ul>
@@ -196,7 +198,8 @@ FlagCheckAgent.configure(apiKey: <span class="s">"fc_live_..."</span>, theme: .a
     <h3>2. Configure once at launch</h3>
     <div class="code"><div class="cap">MyApplication.kt</div><pre><code><span class="k">import</span> com.flagcheck.kit.*
 
-FlagCheckAgent.configure(apiKey = <span class="s">"fc_live_..."</span>, theme = FlagCheckTheme.AutoMatchParentApp)</code></pre></div>
+<span class="c">// in Application.onCreate; "this" lets saved settings load before first use</span>
+FlagCheckAgent.configure(<span class="k">this</span>, apiKey = <span class="s">"fc_live_..."</span>)</code></pre></div>
     <h3>3. Present from your chat screen</h3>
     <div class="code"><div class="cap">ChatActivity.kt</div><pre><code>FlagCheckAgent.present(
     activity = <span class="k">this</span>,
@@ -241,6 +244,7 @@ FlagCheckAgent.configure(apiKey = <span class="s">"fc_live_..."</span>, theme = 
 
 <section id="theming">
   <h2>Theming and options</h2>
+  <p class="note"><b>No code needed.</b> Use the <a href="builder.html">visual builder</a> to pick the theme, color, title and voice with a live preview, then save it to your account. The SDK loads saved settings by itself, and they override the values below, so you can restyle later without an app update.</p>
   <div class="tbl"><table>
     <tr><th>Theme</th><th>Result</th></tr>
     <tr><td><code>autoMatchParentApp</code></td><td>Your tint or primary color, your light or dark mode, and system surfaces. No setup.</td></tr>
@@ -275,6 +279,7 @@ FlagCheckAgent.configure(apiKey = <span class="s">"fc_live_..."</span>, theme = 
     <tr><td><code>agentTitle</code></td><td>Relationship Agent</td><td>The title at the top of the sheet.</td></tr>
     <tr><td><code>showsConsentNotice</code></td><td>on</td><td>A one-time notice about AI processing. Turn off only if your own onboarding collects this consent.</td></tr>
     <tr><td><code>showsPoweredBy</code></td><td>on</td><td>The "Powered by FlagCheck" line in the footer.</td></tr>
+    <tr><td><code>usesSavedSettings</code></td><td>on</td><td>Load the look and wording saved in the visual builder. Turn off to use only what is in your code.</td></tr>
     <tr><td><code>baseURL</code> / <code>baseUrl</code></td><td>FlagCheck API</td><td>Point at your own backend if you proxy requests to keep the key off the device.</td></tr>
   </table></div>
 </section>
@@ -393,6 +398,7 @@ FlagCheckAgent.configure(apiKey = <span class="s">"fc_live_..."</span>, theme = 
   <h3>Other endpoints</h3>
   <div class="tbl"><table>
     <tr><td><code>GET /v1/usage</code></td><td>Your scans this month, free scans remaining, billable scans and the amount due. Send your key in <code>X-Partner-API-Key</code>.</td></tr>
+    <tr><td><code>GET /v1/config</code></td><td>Your saved look and wording. The SDKs read it with your API key. <code>PUT</code> saves it and needs your admin key in <code>X-Partner-Admin-Key</code>.</td></tr>
     <tr><td><code>GET /v1/health</code></td><td>Returns <code>{"status":"ok"}</code>. No key needed.</td></tr>
   </table></div>
 </section>

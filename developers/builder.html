@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlagCheckKit builder</title>
+<meta name="description" content="Design the FlagCheck agent for your app by clicking: theme, color, title and voice, with a live preview. Save it to your account or copy the code.">
+<link rel="canonical" href="https://lanhuhoa-ai.github.io/FlagCheck-Dating-Chat-AI/developers/builder.html">
+<link rel="icon" href="../assets/favicon.png">
+<meta property="og:title" content="FlagCheckKit builder">
+<meta property="og:description" content="Design the FlagCheck agent for your app by clicking, with a live preview.">
+<meta property="og:url" content="https://lanhuhoa-ai.github.io/FlagCheck-Dating-Chat-AI/developers/builder.html">
+<meta property="og:image" content="https://lanhuhoa-ai.github.io/FlagCheck-Dating-Chat-AI/assets/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: controls in a left column, a live phone-sized preview on the right, output (save or code) full width below. */
+:root{--bg:#fbf9fa;--surface:#ffffff;--ink:#1d1a22;--muted:#655f6e;--line:#e6e0e6;--accent:#c2255c;--accent-soft:#fbe7ee;--code-bg:#17141d;--code-ink:#ece8f1;--good:#1f8a4c;--warn:#b26a00;--bad:#c43535;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#131018;--surface:#1b1722;--ink:#efeaf3;--muted:#a79fb2;--line:#2e2838;--accent:#ff7ea5;--accent-soft:#33182a;--code-bg:#0c0a10;--code-ink:#e6e1ec;--good:#55c987;--warn:#e7a84a;--bad:#f07a7a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#131018;--surface:#1b1722;--ink:#efeaf3;--muted:#a79fb2;--line:#2e2838;--accent:#ff7ea5;--accent-soft:#33182a;--code-bg:#0c0a10;--code-ink:#e6e1ec;--good:#55c987;--warn:#e7a84a;--bad:#f07a7a}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+code,pre{font-family:var(--mono);font-size:.875em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:1080px;margin:0 auto;padding:28px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.1rem var(--display);color:var(--ink);text-decoration:none}
+.brand svg{width:30px;height:30px}
+.top nav{margin-left:auto;display:flex;gap:18px;font-size:.95rem}
+h1{font-size:clamp(1.8rem,4vw,2.500rem);letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:62ch;margin:10px 0 26px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}.wrap{padding:20px 16px 60px}}
+</style>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5c85"/><stop offset="1" stop-color="#8c66ff"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#g)"/><path d="M10 7v18M10 8h12l-3 4.500 3 4.500H10" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    FlagCheckKit
+  </a>
+  <nav><a href="./">Developer guide</a><a href="./#pricing">Pricing</a></nav>
+</header>
+
+<h1>Design your agent by clicking</h1>
+<p class="lead">Choose how the agent looks and sounds inside your app and watch the preview change. Save it to your account and the SDK picks it up by itself, so you can restyle later without shipping an app update.</p>
+
+<style>
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field>span,.field>label,legend{font:600 .82rem var(--body);color:var(--ink);padding:0}
+.field small{color:var(--muted);font-size:.82rem}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg label{position:relative;border:1px solid var(--line);border-radius:10px;padding:9px 8px;text-align:center;font-size:.9rem;cursor:pointer;background:var(--bg)}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg label:has(input:checked){border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.seg label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+input[type=text],input[type=password],select{font:400 1rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+input[type=color]{width:56px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:3px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.row{display:flex;align-items:center;gap:12px}
+.row output{font:500 .9rem var(--mono);min-width:4ch;font-variant-numeric:tabular-nums}
+.check{display:flex;align-items:center;gap:10px;font-size:.95rem}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+@media (max-width:460px){.seg{grid-template-columns:1fr}}
+</style>
+<div class="grid">
+<form class="panel" id="controls" aria-label="Agent settings">
+  <fieldset>
+    <legend>Theme</legend>
+    <div class="seg">
+      <label><input type="radio" name="b-mode" id="b-mode-auto" value="auto" checked>Match my app</label>
+      <label><input type="radio" name="b-mode" id="b-mode-custom" value="custom">My own color</label>
+      <label><input type="radio" name="b-mode" id="b-mode-flagcheck" value="flagcheck">FlagCheck dark</label>
+    </div>
+    <small id="mode-help"></small>
+  </fieldset>
+  <div class="field" id="accent-field">
+    <label for="b-accent" id="accent-label">Accent color</label>
+    <div class="row"><input type="color" id="b-accent" value="#0b5f58"><code id="accent-hex">#0B5F58</code></div>
+  </div>
+  <div class="field" id="scheme-field">
+    <label for="b-scheme">Light or dark</label>
+    <select id="b-scheme">
+      <option value="system">Follow the phone setting</option>
+      <option value="light">Always light</option>
+      <option value="dark">Always dark</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="b-radius">Corner roundness</label>
+    <div class="row"><input type="range" id="b-radius" min="0" max="28" step="1" value="20"><output id="radius-out" for="b-radius">20</output></div>
+  </div>
+  <div class="field">
+    <label for="b-title">Sheet title</label>
+    <input type="text" id="b-title" maxlength="40" placeholder="Relationship Agent" autocomplete="off">
+    <small>Up to 40 characters. Leave empty for "Relationship Agent".</small>
+  </div>
+  <div class="field">
+    <label for="b-vibe">Your app's voice</label>
+    <input type="text" id="b-vibe" maxlength="200" placeholder="Thoughtful and a little witty. Never crude." autocomplete="off">
+    <small>One sentence. Reply suggestions follow it. The preview's sample reply does not change.</small>
+  </div>
+  <label class="check"><input type="checkbox" id="b-powered" checked>Show "Powered by FlagCheck"</label>
+</form>
+
+<style>
+.pv-wrap{position:sticky;top:20px}
+.pv-cap{font:600 .72rem var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between}
+.pv{--p-accent:#0b5f58;--p-on:#fff;--p-bg:#f4f5f7;--p-card:#fff;--p-ink:#17171c;--p-muted:#5d5f6b;--p-r:20px;
+  background:var(--p-bg);color:var(--p-ink);border:1px solid var(--line);border-radius:28px;padding:14px;font:400 13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 44px -26px rgba(0,0,0,.5)}
+.pv .grab{align-self:center;width:36px;height:4px;border-radius:2px;background:var(--p-muted);opacity:.35}
+.pv .hd{display:flex;align-items:center}
+.pv .hd b{font-size:15px;display:block;overflow-wrap:anywhere}
+.pv .hd span{color:var(--p-muted);font-size:12px}
+.pv .hd i{margin-left:auto;font-style:normal;font-weight:600;color:var(--p-accent)}
+.pv .card{background:var(--p-card);border-radius:var(--p-r);padding:12px;display:flex;flex-direction:column;gap:4px}
+.pv .pulse{flex-direction:row;align-items:center;gap:12px}
+.pv .ring{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:16px;color:#b26a00;background:radial-gradient(closest-side,var(--p-card) 76%,transparent 78%),conic-gradient(#b26a00 64%,rgba(128,128,128,.25) 0)}
+.pv .eye{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--p-muted)}
+.pv .eye.a{color:var(--p-accent)}
+.pv q{font-style:italic;font-size:14px}
+.pv .mut{color:var(--p-muted);font-size:12px}
+.pv .use{background:var(--p-accent);color:var(--p-on);border-radius:min(var(--p-r),14px);text-align:center;padding:9px;font-weight:600;margin-top:6px}
+.pv .foot{text-align:center;color:var(--p-muted);font-size:11px}
+</style>
+<div class="pv-wrap">
+  <div class="pv-cap"><span>Live preview</span><span>Sample content</span></div>
+  <div class="pv" id="preview" aria-label="Preview of the agent sheet">
+    <div class="grab"></div>
+    <div class="hd"><div><b id="pv-title">Relationship Agent</b><span>Your conversation with Alex</span></div><i>Close</i></div>
+    <div class="card pulse"><div class="ring">64</div><div><div class="eye">Compatibility Pulse</div><b>Warm and curious, but vague on plans.</b></div></div>
+    <div class="card"><b style="color:#1f8a4c">Remembers details</b><q>How did the speech go?</q><span class="mut">Following up shows real attention.</span></div>
+    <div class="card"><div class="eye a">Direct &amp; Intentional</div>I'd like to meet. Tell me a day that works for you.<div class="use">Use This Reply</div></div>
+    <div class="foot" id="pv-foot">AI-generated. It can be wrong.<br>Powered by FlagCheck</div>
+  </div>
+</div>
+</div>
+
+<style>
+.out{margin-top:30px}
+.out h2{font-size:1.5rem;margin-bottom:6px}
+.tabs{display:inline-flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:10px 0 14px;flex-wrap:wrap}
+.tabs button{font:600 .92rem var(--body);color:var(--muted);background:none;border:0;padding:7px 16px;border-radius:9px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .tabs button[aria-selected="true"]{color:#1b0b13}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs button[aria-selected="true"]{color:#1b0b13}}
+.save{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:end}
+@media (max-width:620px){.save{grid-template-columns:1fr}}
+.btn{font:600 .95rem var(--body);border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff}
+.btn.ghost{background:none;color:var(--accent)}
+:root[data-theme="dark"] .btn:not(.ghost){color:#1b0b13}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost){color:#1b0b13}}
+.btn[disabled]{opacity:.55;cursor:default}
+.status{min-height:1.5em;margin:10px 0 0;font-size:.93rem}
+.status.ok{color:var(--good)}.status.err{color:var(--bad)}
+.code{position:relative;margin:10px 0 14px}
+.code pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 18px;overflow-x:auto;line-height:1.55}
+.code .cap{font:500 .75rem var(--mono);color:var(--muted);margin-bottom:5px}
+.code button{position:absolute;right:8px;top:30px;font:500 .75rem var(--body);color:var(--code-ink);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:7px;padding:4px 10px;cursor:pointer}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;font-size:.95rem}
+[hidden]{display:none!important}
+</style>
+<section class="out">
+  <h2>Use it in your app</h2>
+  <div class="tabs" role="tablist" aria-label="How to apply these settings">
+    <button role="tab" aria-selected="true" data-out="saved">Save to my account</button>
+    <button role="tab" aria-selected="false" data-out="code">Copy as code</button>
+  </div>
+
+  <div data-pane="saved">
+    <p>Paste the admin key that came with your API keys. Your settings are stored on your account, and the SDK loads them the next time the agent opens. No app update is needed when you change them.</p>
+    <div class="save">
+      <div class="field"><label for="b-admin">Admin key</label><input type="password" id="b-admin" placeholder="fc_admin_..." autocomplete="off" spellcheck="false"></div>
+      <button class="btn ghost" type="button" id="load">Load saved</button>
+      <button class="btn" type="button" id="save">Save settings</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <p class="note">Keep the admin key out of your app and your code repository. It is the only key that can change these settings. This page does not store it.</p>
+    <p>With saved settings, this is all the code your app needs:</p>
+    <div class="code"><div class="cap">iOS</div><pre><code>FlagCheckAgent.configure(apiKey: "fc_live_...")
+
+FlagCheckAgent.present(from: self, matchContext: context) { reply in
+    chatInputBar.text = reply
+}</code></pre></div>
+    <div class="code"><div class="cap">Android</div><pre><code>FlagCheckAgent.configure(this, apiKey = "fc_live_...")
+
+FlagCheckAgent.present(activity, matchContext) { reply -&gt;
+    chatInput.setText(reply)
+}</code></pre></div>
+  </div>
+
+  <div data-pane="code" hidden>
+    <p>Prefer to keep everything in your code? Copy this. It updates as you change the settings above.</p>
+    <div class="code"><div class="cap">iOS</div><pre><code id="code-ios"></code></pre></div>
+    <div class="code"><div class="cap">Android</div><pre><code id="code-android"></code></pre></div>
+    <p class="status" id="code-note"></p>
+  </div>
+</section>
+</div>
+
+<script>
+(function () {
+  var API = 'https://flagcheck-agent-api.lanhuhoa.workers.dev';
+  var $ = function (id) { return document.getElementById(id); };
+  var HELP = {
+    auto: 'The agent uses your app\'s own tint color and backgrounds. Nothing to set. The color below is only for this preview.',
+    custom: 'The agent uses the accent color you pick here, in every app that uses your key.',
+    flagcheck: 'FlagCheck\'s own dark look, with its pink accent.'
+  };
+
+  function state() {
+    var mode = document.querySelector('input[name="b-mode"]:checked').value;
+    return {
+      mode: mode,
+      accent: $('b-accent').value.toUpperCase(),
+      scheme: $('b-scheme').value,
+      radius: Number($('b-radius').value),
+      title: $('b-title').value.replace(/\s+/g, ' ').trim(),
+      vibe: $('b-vibe').value.replace(/\s+/g, ' ').trim(),
+      powered: $('b-powered').checked
+    };
+  }
+
+  function luminance(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+  }
+
+  function render() {
+    var s = state();
+    var flag = s.mode === 'flagcheck';
+    var dark = flag || s.scheme === 'dark';
+    var accent = flag ? '#FF5C85' : s.accent;
+    var pv = $('preview').style;
+    pv.setProperty('--p-accent', accent);
+    pv.setProperty('--p-on', luminance(accent) > 0.6 ? '#000' : '#fff');
+    pv.setProperty('--p-bg', flag ? '#0D0D17' : dark ? '#16161a' : '#f4f5f7');
+    pv.setProperty('--p-card', flag ? '#1B1B25' : dark ? '#232329' : '#ffffff');
+    pv.setProperty('--p-ink', dark ? '#f2f2f5' : '#17171c');
+    pv.setProperty('--p-muted', dark ? '#a9abb6' : '#5d5f6b');
+    pv.setProperty('--p-r', s.radius + 'px');
+    $('pv-title').textContent = s.title || 'Relationship Agent';
+    $('pv-foot').innerHTML = 'AI-generated. It can be wrong.' + (s.powered ? '<br>Powered by FlagCheck' : '');
+    $('mode-help').textContent = HELP[s.mode];
+    $('accent-field').hidden = flag;
+    $('scheme-field').hidden = flag;
+    $('accent-label').textContent = s.mode === 'auto' ? 'Preview color (your app\'s own color is used)' : 'Accent color';
+    $('accent-hex').textContent = s.accent;
+    $('radius-out').textContent = s.radius;
+    $('code-ios').textContent = iosCode(s);
+    $('code-android').textContent = androidCode(s);
+    var limited = s.mode !== 'custom' && (s.radius !== 20 || (s.mode === 'auto' && s.scheme !== 'system'));
+    $('code-note').textContent = limited ? 'Corner roundness and a fixed light or dark mode on this theme are applied through saved settings, not code. Use "Save to my account" for those.' : '';
+  }
+
+  function quote(text, kotlin) {
+    var out = text.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+    return '"' + (kotlin ? out.replace(/\$/g, '\\$') : out) + '"';
+  }
+
+  function iosCode(s) {
+    var theme = '.autoMatchParentApp';
+    if (s.mode === 'flagcheck') theme = '.flagCheck';
+    if (s.mode === 'custom') {
+      var n = parseInt(s.accent.slice(1), 16);
+      var c = function (v) { return (v / 255).toFixed(3); };
+      var args = ['accent: UIColor(red: ' + c((n >> 16) & 255) + ', green: ' + c((n >> 8) & 255) + ', blue: ' + c(n & 255) + ', alpha: 1)'];
+      if (s.scheme !== 'system') args.push('interfaceStyle: .' + s.scheme);
+      if (s.radius !== 20) args.push('cornerRadius: ' + s.radius);
+      theme = '.custom(\n        ' + args.join(',\n        ') + '\n    )';
+    }
+    var opts = [];
+    if (s.vibe) opts.push('appVibe: ' + quote(s.vibe));
+    if (s.title) opts.push('agentTitle: ' + quote(s.title));
+    if (!s.powered) opts.push('showsPoweredBy: false');
+    var lines = ['FlagCheckAgent.configure(', '    apiKey: "fc_live_...",', '    theme: ' + theme + (opts.length ? ',' : '')];
+    if (opts.length) lines.push('    options: FlagCheckOptions(\n        ' + opts.join(',\n        ') + '\n    )');
+    lines.push(')');
+    return lines.join('\n');
+  }
+
+  function androidCode(s) {
+    var theme = 'FlagCheckTheme.AutoMatchParentApp';
+    if (s.mode === 'flagcheck') theme = 'FlagCheckTheme.FlagCheck';
+    if (s.mode === 'custom') {
+      var args = ['accent = 0xFF' + s.accent.slice(1) + '.toInt()'];
+      if (s.scheme !== 'system') args.push('dark = ' + (s.scheme === 'dark'));
+      if (s.radius !== 20) args.push('cornerRadiusDp = ' + s.radius);
+      theme = 'FlagCheckTheme.Custom(' + args.join(', ') + ')';
+    }
+    var opts = [];
+    if (s.vibe) opts.push('appVibe = ' + quote(s.vibe, true));
+    if (s.title) opts.push('agentTitle = ' + quote(s.title, true));
+    if (!s.powered) opts.push('showsPoweredBy = false');
+    var lines = ['FlagCheckAgent.configure(', '    this,', '    apiKey = "fc_live_...",', '    theme = ' + theme + ','];
+    if (opts.length) lines.push('    options = FlagCheckOptions(\n        ' + opts.join(',\n        ') + ',\n    ),');
+    lines.push(')');
+    return lines.join('\n');
+  }
+
+  function toConfig(s) {
+    return {
+      theme: { mode: s.mode, accent: s.mode === 'custom' ? s.accent : null, color_scheme: s.mode === 'flagcheck' ? 'system' : s.scheme, corner_radius: s.radius },
+      agent_title: s.title || null,
+      app_vibe: s.vibe || null,
+      shows_powered_by: s.powered
+    };
+  }
+
+  function apply(config) {
+    var theme = config.theme || {};
+    var mode = ['auto', 'custom', 'flagcheck'].indexOf(theme.mode) >= 0 ? theme.mode : 'auto';
+    $('b-mode-' + mode).checked = true;
+    if (/^#[0-9a-fA-F]{6}$/.test(theme.accent || '')) $('b-accent').value = theme.accent.toLowerCase();
+    $('b-scheme').value = ['system', 'light', 'dark'].indexOf(theme.color_scheme) >= 0 ? theme.color_scheme : 'system';
+    $('b-radius').value = Number.isInteger(theme.corner_radius) ? theme.corner_radius : 20;
+    $('b-title').value = config.agent_title || '';
+    $('b-vibe').value = config.app_vibe || '';
+    $('b-powered').checked = config.shows_powered_by !== false;
+    render();
+  }
+
+  function say(text, kind) {
+    var el = $('status');
+    el.textContent = text;
+    el.className = 'status' + (kind ? ' ' + kind : '');
+  }
+
+  function call(method) {
+    var key = $('b-admin').value.trim();
+    if (!/^fc_admin_[A-Za-z0-9]{24,64}$/.test(key)) {
+      say('Enter your admin key. It starts with fc_admin_ and is different from your API keys.', 'err');
+      $('b-admin').focus();
+      return;
+    }
+    var buttons = [$('load'), $('save')];
+    buttons.forEach(function (b) { b.disabled = true; });
+    say(method === 'PUT' ? 'Saving…' : 'Loading…');
+    var options = { method: method, headers: { 'X-Partner-Admin-Key': key } };
+    if (method === 'PUT') {
+      options.headers['Content-Type'] = 'application/json';
+      options.body = JSON.stringify(toConfig(state()));
+    }
+    fetch(API + '/v1/config', options).then(function (res) {
+      return res.json().then(function (body) { return { ok: res.ok, status: res.status, body: body }; });
+    }).then(function (r) {
+      if (!r.ok) {
+        var message = r.body && r.body.error ? r.body.error.message : 'Request failed.';
+        say(r.status === 401 ? 'That admin key was not recognized. Check it and try again.' : message, 'err');
+        return;
+      }
+      if (method === 'PUT') {
+        say('Saved. Apps using your key show the new look the next time the agent opens (allow about a minute).', 'ok');
+      } else if (r.body.updated_at) {
+        apply(r.body);
+        say('Loaded the settings saved on ' + new Date(r.body.updated_at).toLocaleDateString() + '.', 'ok');
+      } else {
+        say('Nothing is saved on this account yet. Choose your settings and press Save.', 'ok');
+      }
+    }).catch(function () {
+      say('Could not reach FlagCheck. Check your connection and try again.', 'err');
+    }).then(function () {
+      buttons.forEach(function (b) { b.disabled = false; });
+    });
+  }
+
+  $('controls').addEventListener('input', render);
+  $('controls').addEventListener('change', render);
+  $('controls').addEventListener('submit', function (e) { e.preventDefault(); });
+  $('save').addEventListener('click', function () { call('PUT'); });
+  $('load').addEventListener('click', function () { call('GET'); });
+
+  var tabs = document.querySelectorAll('[data-out]');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t === tab)); });
+      document.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.dataset.pane !== tab.dataset.out; });
+    });
+  });
+
+  document.querySelectorAll('.code').forEach(function (block) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Copy';
+    button.addEventListener('click', function () {
+      var done = function (label) { button.textContent = label; setTimeout(function () { button.textContent = 'Copy'; }, 1400); };
+      try { navigator.clipboard.writeText(block.querySelector('pre').innerText).then(function () { done('Copied'); }, function () { done('Select and copy'); }); }
+      catch (e) { done('Select and copy'); }
+    });
+    block.appendChild(button);
+  });
+
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
