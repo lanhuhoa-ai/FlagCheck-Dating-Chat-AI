@@ -126,7 +126,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 </style>
 <section id="keys">
   <h2>Get your keys</h2>
-  <p>Email <a href="mailto:lnh.creativestudio@gmail.com">lnh.creativestudio@gmail.com</a> (lnh.creativestudio@gmail.com) with your app name and bundle ID or package name. You receive two keys and the package location for each platform.</p>
+  <p>Email <a href="mailto:lnh.creativestudio@gmail.com">lnh.creativestudio@gmail.com</a> (lnh.creativestudio@gmail.com) with your app name and bundle ID or package name. You receive your API keys and an admin key for the visual builder.</p>
   <div class="tbl"><table>
     <tr><th>Key</th><th>Use it for</th><th>Behavior</th></tr>
     <tr><td><code>fc_test_…</code></td><td>Development and CI</td><td>Returns the same sample result every time. Never calls the AI model. Never charged.</td></tr>
@@ -164,7 +164,8 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 
   <div data-platform="ios">
     <h3>1. Install</h3>
-    <p>In Xcode choose <b>File &gt; Add Package Dependencies</b>, paste the FlagCheckKit package URL that came with your keys, and add the <code>FlagCheckKit</code> library to your app target.</p>
+    <p>In Xcode choose <b>File &gt; Add Package Dependencies</b>, paste the address below, choose version 1.0.0 or later, and add the <code>FlagCheckKit</code> library to your app target.</p>
+    <div class="code"><pre><code>https://github.com/lanhuhoa-ai/FlagCheckKit-iOS</code></pre></div>
     <h3>2. Configure once at launch</h3>
     <div class="code"><div class="cap">AppDelegate.swift</div><pre><code><span class="k">import</span> FlagCheckKit
 
@@ -191,10 +192,18 @@ FlagCheckAgent.configure(apiKey: <span class="s">"fc_live_..."</span>, theme: .a
 
   <div data-platform="android" hidden>
     <h3>1. Install</h3>
-    <p>Add the <code>flagcheckkit</code> library that came with your keys, either as the Maven artifact or as a module in your project.</p>
-    <div class="code"><div class="cap">app/build.gradle.kts</div><pre><code>dependencies {
-    implementation(<span class="s">"com.flagcheck:flagcheckkit:1.0.0"</span>)
+    <p>Add the JitPack repository, then the library.</p>
+    <div class="code"><div class="cap">settings.gradle.kts</div><pre><code>dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url = uri(<span class="s">"https://jitpack.io"</span>) }
+    }
 }</code></pre></div>
+    <div class="code"><div class="cap">app/build.gradle.kts</div><pre><code>dependencies {
+    implementation(<span class="s">"com.github.lanhuhoa-ai:FlagCheckKit-Android:1.0.0"</span>)
+}</code></pre></div>
+    <p>Source: <a href="https://github.com/lanhuhoa-ai/FlagCheckKit-Android">github.com/lanhuhoa-ai/FlagCheckKit-Android</a></p>
     <h3>2. Configure once at launch</h3>
     <div class="code"><div class="cap">MyApplication.kt</div><pre><code><span class="k">import</span> com.flagcheck.kit.*
 
