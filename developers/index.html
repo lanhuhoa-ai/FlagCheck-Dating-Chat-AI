@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlagCheckKit developer guide</title>
+<meta name="description" content="Add the FlagCheck relationship agent to your dating app in under five lines. iOS and Android SDK guide, REST API reference, theming, testing and pricing.">
+<link rel="canonical" href="https://lanhuhoa-ai.github.io/FlagCheck-Dating-Chat-AI/developers/">
+<link rel="icon" href="../assets/favicon.png">
+<meta property="og:title" content="FlagCheckKit developer guide">
+<meta property="og:description" content="Add the FlagCheck relationship agent to your dating app in under five lines.">
+<meta property="og:url" content="https://lanhuhoa-ai.github.io/FlagCheck-Dating-Chat-AI/developers/">
+<meta property="og:image" content="https://lanhuhoa-ai.github.io/FlagCheck-Dating-Chat-AI/assets/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: fixed sidebar of section links on the left, one readable column of docs on the right; stacks on phones. */
+:root{--bg:#fbf9fa;--surface:#ffffff;--ink:#1d1a22;--muted:#655f6e;--line:#e6e0e6;--accent:#c2255c;--accent-soft:#fbe7ee;--code-bg:#17141d;--code-ink:#ece8f1;--good:#1f8a4c;--warn:#b26a00;--bad:#c43535;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#131018;--surface:#1b1722;--ink:#efeaf3;--muted:#a79fb2;--line:#2e2838;--accent:#ff7ea5;--accent-soft:#33182a;--code-bg:#0c0a10;--code-ink:#e6e1ec;--good:#55c987;--warn:#e7a84a;--bad:#f07a7a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#131018;--surface:#1b1722;--ink:#efeaf3;--muted:#a79fb2;--line:#2e2838;--accent:#ff7ea5;--accent-soft:#33182a;--code-bg:#0c0a10;--code-ink:#e6e1ec;--good:#55c987;--warn:#e7a84a;--bad:#f07a7a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:400 16px/1.62 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+code,pre{font-family:var(--mono);font-size:.875em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.side{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:26px 18px 26px 24px;border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.1rem var(--display);color:var(--ink);text-decoration:none}
+.brand svg{width:30px;height:30px;flex:none}
+.side small{display:block;color:var(--muted);margin:2px 0 20px 40px;font-size:.8rem}
+.side nav{display:flex;flex-direction:column;gap:1px}
+.side nav b{font:600 .72rem var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px 10px}
+.side nav a{color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:.93rem}
+.side nav a:hover{background:var(--accent-soft)}
+.side nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{padding:40px 40px 80px;min-width:0}
+main>section{max-width:760px;padding-top:26px;margin-top:26px;border-top:1px solid var(--line)}
+main>section:first-child{border-top:0;margin-top:0;padding-top:0}
+@media (max-width:820px){
+  .shell{display:block}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px}
+  .side,.side nav{min-width:0;max-width:100vw}
+  main{overflow-wrap:break-word}
+  .side small{margin-bottom:10px}
+  .side nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .side nav b{display:none}
+  .side nav a{white-space:nowrap;border:1px solid var(--line)}
+  main{padding:24px 16px 60px}
+}
+</style>
+<div class="shell">
+<aside class="side">
+  <a class="brand" href="#overview">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5c85"/><stop offset="1" stop-color="#8c66ff"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#g)"/><path d="M10 7v18M10 8h12l-3 4.500 3 4.500H10" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    FlagCheckKit
+  </a>
+  <small>Developer guide · SDK 1.0.0</small>
+  <nav id="nav" aria-label="Sections">
+    <b>Start</b>
+    <a href="#overview">Overview</a>
+    <a href="#keys">Get your keys</a>
+    <a href="#quickstart">Quickstart</a>
+    <b>Build</b>
+    <a href="#context">Match context</a>
+    <a href="#theming">Theming and options</a>
+    <a href="#experience">What members see</a>
+    <a href="#events">Events</a>
+    <a href="#testing">Test and go live</a>
+    <b>Reference</b>
+    <a href="#api">REST API</a>
+    <a href="#errors">Errors and limits</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#help">Help</a>
+  </nav>
+</aside>
+
+<main>
+
+<style>
+.hero h1{font-size:clamp(2rem,4.600vw,3rem);letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:1.15rem;color:var(--muted);max-width:60ch;margin:14px 0 22px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.95rem}
+.steps li::before{content:counter(s);display:block;font:700 1.5rem var(--display);color:var(--accent)}
+.steps b{display:block}
+@media (max-width:620px){.steps{grid-template-columns:1fr}}
+h2{font-size:1.7rem;margin-bottom:10px}
+h3{font-size:1.15rem;margin:26px 0 8px}
+p{margin:0 0 12px}
+main ul,main ol{padding-left:22px;margin:0 0 12px}
+main li{margin-bottom:5px}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;font-size:.95rem}
+.note.warn{border-color:var(--warn)}
+p code,li code,td code{background:var(--accent-soft);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+td code{white-space:nowrap}
+</style>
+<section class="hero" id="overview">
+  <h1>Add a relationship agent to your chat screen in <em>under five lines</em></h1>
+  <p class="lead">FlagCheckKit gives your premium members a calm second opinion on a conversation: how it is going, what stands out, and three replies they can drop straight into your message box. You pass in the conversation you already have. The SDK does the rest.</p>
+  <ol class="steps">
+    <li><b>Install</b>Add the Swift Package or the Android library.</li>
+    <li><b>Configure</b>One line at launch with your API key.</li>
+    <li><b>Present</b>One call from your chat screen. You get the chosen reply back.</li>
+  </ol>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .75rem var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<section id="keys">
+  <h2>Get your keys</h2>
+  <p>Email <a href="mailto:lnh.creativestudio@gmail.com">lnh.creativestudio@gmail.com</a> (lnh.creativestudio@gmail.com) with your app name and bundle ID or package name. You receive two keys and the package location for each platform.</p>
+  <div class="tbl"><table>
+    <tr><th>Key</th><th>Use it for</th><th>Behavior</th></tr>
+    <tr><td><code>fc_test_…</code></td><td>Development and CI</td><td>Returns the same sample result every time. Never calls the AI model. Never charged.</td></tr>
+    <tr><td><code>fc_live_…</code></td><td>Production</td><td>Real analysis. Your first 1,000 scans are free.</td></tr>
+  </table></div>
+  <h3>Requirements</h3>
+  <ul>
+    <li><b>iOS:</b> iOS 16 or later, Xcode 16 or later. No third-party dependencies.</li>
+    <li><b>Android:</b> API 24 or later, Jetpack Compose. Screenshot redaction uses ML Kit through Google Play services.</li>
+  </ul>
+</section>
+
+<style>
+.tabs{display:inline-flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:6px 0 8px}
+.tabs button{font:600 .92rem var(--body);color:var(--muted);background:none;border:0;padding:7px 18px;border-radius:9px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .tabs button[aria-selected="true"]{color:#1b0b13}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs button[aria-selected="true"]{color:#1b0b13}}
+.code{position:relative;margin:10px 0 16px}
+.code pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 18px;overflow-x:auto;line-height:1.55;tab-size:4}
+.code .cap{font:500 .75rem var(--mono);color:var(--muted);margin-bottom:5px}
+.code button{position:absolute;right:8px;top:30px;font:500 .75rem var(--body);color:var(--code-ink);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:7px;padding:4px 10px;cursor:pointer}
+.code:not(:has(.cap)) button{top:8px}
+.code button:hover{background:rgba(255,255,255,.2)}
+.c{color:#8f879c}.k{color:#ff9dbb}.s{color:#9ad8a8}
+[data-platform][hidden]{display:none}
+</style>
+<section id="quickstart">
+  <h2>Quickstart</h2>
+  <div class="tabs" role="tablist" aria-label="Platform">
+    <button role="tab" aria-selected="true" data-tab="ios">iOS</button>
+    <button role="tab" aria-selected="false" data-tab="android">Android</button>
+  </div>
+
+  <div data-platform="ios">
+    <h3>1. Install</h3>
+    <p>In Xcode choose <b>File &gt; Add Package Dependencies</b>, paste the FlagCheckKit package URL that came with your keys, and add the <code>FlagCheckKit</code> library to your app target.</p>
+    <h3>2. Configure once at launch</h3>
+    <div class="code"><div class="cap">AppDelegate.swift</div><pre><code><span class="k">import</span> FlagCheckKit
+
+FlagCheckAgent.configure(apiKey: <span class="s">"fc_live_..."</span>, theme: .autoMatchParentApp)</code></pre></div>
+    <h3>3. Present from your chat screen</h3>
+    <div class="code"><div class="cap">ChatViewController.swift</div><pre><code>FlagCheckAgent.present(
+    from: <span class="k">self</span>,
+    matchContext: FlagCheckMatchContext(
+        matchFirstName: <span class="s">"Alex"</span>,
+        statedIntent: <span class="s">"Life partner"</span>,
+        profilePrompts: [.init(prompt: <span class="s">"A life goal of mine"</span>, answer: <span class="s">"Build a home full of friends"</span>)],
+        recentMessages: [.match(<span class="s">"How did the speech go?"</span>), .me(<span class="s">"Great! Coffee Saturday?"</span>)]
+    ),
+    onInsertReply: { reply <span class="k">in</span>
+        <span class="k">self</span>.chatInputBar.text = reply   <span class="c">// the reply your member chose</span>
+    }
+)</code></pre></div>
+    <h3>SwiftUI</h3>
+    <div class="code"><pre><code>ChatView()
+    .flagCheckAgent(isPresented: $showAgent, matchContext: context) { reply <span class="k">in</span>
+        draft = reply
+    }</code></pre></div>
+  </div>
+
+  <div data-platform="android" hidden>
+    <h3>1. Install</h3>
+    <p>Add the <code>flagcheckkit</code> library that came with your keys, either as the Maven artifact or as a module in your project.</p>
+    <div class="code"><div class="cap">app/build.gradle.kts</div><pre><code>dependencies {
+    implementation(<span class="s">"com.flagcheck:flagcheckkit:1.0.0"</span>)
+}</code></pre></div>
+    <h3>2. Configure once at launch</h3>
+    <div class="code"><div class="cap">MyApplication.kt</div><pre><code><span class="k">import</span> com.flagcheck.kit.*
+
+FlagCheckAgent.configure(apiKey = <span class="s">"fc_live_..."</span>, theme = FlagCheckTheme.AutoMatchParentApp)</code></pre></div>
+    <h3>3. Present from your chat screen</h3>
+    <div class="code"><div class="cap">ChatActivity.kt</div><pre><code>FlagCheckAgent.present(
+    activity = <span class="k">this</span>,
+    matchContext = FlagCheckMatchContext(
+        matchFirstName = <span class="s">"Alex"</span>,
+        statedIntent = <span class="s">"Life partner"</span>,
+        profilePrompts = listOf(FlagCheckProfilePrompt(<span class="s">"A life goal of mine"</span>, <span class="s">"Build a home full of friends"</span>)),
+        recentMessages = listOf(
+            FlagCheckMessage.match(<span class="s">"How did the speech go?"</span>),
+            FlagCheckMessage.me(<span class="s">"Great! Coffee Saturday?"</span>),
+        ),
+    ),
+) { reply -&gt;
+    chatInput.setText(reply)   <span class="c">// the reply your member chose</span>
+}</code></pre></div>
+    <h3>Jetpack Compose</h3>
+    <p>Place the agent inside your own sheet. It then uses your <code>MaterialTheme</code> colors directly.</p>
+    <div class="code"><pre><code>ModalBottomSheet(onDismissRequest = { showAgent = <span class="k">false</span> }) {
+    FlagCheckAgentSheet(
+        matchContext = context,
+        onInsertReply = { reply -&gt; draft = reply },
+        onClose = { showAgent = <span class="k">false</span> },
+    )
+}</code></pre></div>
+  </div>
+  <p class="note">That is the whole integration. The sheet closes itself after a reply is chosen. Gate the button that opens it behind your premium tier however you already gate features.</p>
+</section>
+
+<section id="context">
+  <h2>Match context</h2>
+  <p>Everything is optional except that you must pass at least one message or a screenshot. More context gives a better read.</p>
+  <div class="tbl"><table>
+    <tr><th>Field</th><th>What to pass</th><th>Notes</th></tr>
+    <tr><td><code>matchFirstName</code></td><td>The match's first name</td><td>Shown in the sheet title only. Never leaves the device.</td></tr>
+    <tr><td><code>statedIntent</code></td><td>Their relationship goal, such as "Life partner"</td><td>Used to check whether the chat matches what they say they want.</td></tr>
+    <tr><td><code>profilePrompts</code></td><td>Prompt and answer pairs from their profile</td><td>Up to 10 are used.</td></tr>
+    <tr><td><code>recentMessages</code></td><td>The thread, oldest first, each marked <code>me</code> or <code>match</code></td><td>The most recent messages are used, up to 60 messages or 8,000 characters in total.</td></tr>
+    <tr><td><code>screenshotImage</code> / <code>screenshot</code></td><td>A chat screenshot, if you have no structured thread</td><td>Identifiers are blacked out on the device first. If that check fails, the screenshot is not sent.</td></tr>
+  </table></div>
+  <p class="note">Prefer structured messages over a screenshot when you have them. With structured messages, every quote in the result is verified against the text you sent, so the agent cannot attribute words to someone who did not write them.</p>
+</section>
+
+<section id="theming">
+  <h2>Theming and options</h2>
+  <div class="tbl"><table>
+    <tr><th>Theme</th><th>Result</th></tr>
+    <tr><td><code>autoMatchParentApp</code></td><td>Your tint or primary color, your light or dark mode, and system surfaces. No setup.</td></tr>
+    <tr><td><code>flagCheck</code></td><td>FlagCheck's own dark look.</td></tr>
+    <tr><td><code>custom(…)</code></td><td>Your accent, background, surface and corner radius.</td></tr>
+  </table></div>
+  <div data-platform="ios">
+    <div class="code"><pre><code>FlagCheckAgent.configure(
+    apiKey: <span class="s">"fc_live_..."</span>,
+    theme: .custom(accent: .systemTeal, cornerRadius: <span class="s">14</span>, fontDesign: .serif),
+    options: FlagCheckOptions(
+        appVibe: <span class="s">"Thoughtful and a little witty. Never crude."</span>,
+        agentTitle: <span class="s">"Your Dating Coach"</span>,
+        showsPoweredBy: <span class="k">false</span>
+    )
+)</code></pre></div>
+  </div>
+  <div data-platform="android" hidden>
+    <div class="code"><pre><code>FlagCheckAgent.configure(
+    apiKey = <span class="s">"fc_live_..."</span>,
+    theme = FlagCheckTheme.Custom(accent = <span class="s">0xFF00796B</span>.toInt(), cornerRadiusDp = <span class="s">14</span>),
+    options = FlagCheckOptions(
+        appVibe = <span class="s">"Thoughtful and a little witty. Never crude."</span>,
+        agentTitle = <span class="s">"Your Dating Coach"</span>,
+        showsPoweredBy = <span class="k">false</span>,
+    ),
+)</code></pre></div>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>Option</th><th>Default</th><th>What it does</th></tr>
+    <tr><td><code>appVibe</code></td><td>none</td><td>One sentence on your app's voice. Reply suggestions follow it.</td></tr>
+    <tr><td><code>agentTitle</code></td><td>Relationship Agent</td><td>The title at the top of the sheet.</td></tr>
+    <tr><td><code>showsConsentNotice</code></td><td>on</td><td>A one-time notice about AI processing. Turn off only if your own onboarding collects this consent.</td></tr>
+    <tr><td><code>showsPoweredBy</code></td><td>on</td><td>The "Powered by FlagCheck" line in the footer.</td></tr>
+    <tr><td><code>baseURL</code> / <code>baseUrl</code></td><td>FlagCheck API</td><td>Point at your own backend if you proxy requests to keep the key off the device.</td></tr>
+  </table></div>
+</section>
+
+<style>
+.exp{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+@media (max-width:760px){.exp{grid-template-columns:1fr}}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:16px;font-size:.82rem;box-shadow:0 18px 40px -24px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:10px}
+.sheet .tag{align-self:flex-start;font:500 .68rem var(--mono);color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:1px 7px}
+.sheet .card{background:var(--bg);border-radius:14px;padding:12px}
+.sheet .pulse{display:flex;gap:12px;align-items:center}
+.sheet .ring{width:54px;height:54px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 1.05rem var(--display);color:var(--warn);background:radial-gradient(closest-side,var(--bg) 76%,transparent 78%),conic-gradient(var(--warn) 64%,var(--line) 0)}
+.sheet .eyebrow{font:600 .64rem var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.sheet .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.sheet q{font-style:italic;display:block;margin:3px 0}
+.sheet .use{background:var(--accent);color:#fff;border-radius:10px;text-align:center;padding:7px;font-weight:600;margin-top:8px}
+:root[data-theme="dark"] .sheet .use{color:#1b0b13}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sheet .use{color:#1b0b13}}
+</style>
+<section id="experience">
+  <h2>What members see</h2>
+  <div class="exp">
+    <ol>
+      <li><b>A one-time notice</b> explaining that the conversation is sent for AI analysis, with Agree and Not Now.</li>
+      <li><b>Compatibility Pulse:</b> a score from 0 to 100 and a one-line read. It leans toward the middle when a conversation is new.</li>
+      <li><b>Intent check:</b> whether the chat matches what the match says they are looking for.</li>
+      <li><b>What's working</b> and <b>Worth a closer look:</b> each with the exact quote and a short reason. Categories include love bombing, breadcrumbing, low effort, boundary pushing and possible scam signals.</li>
+      <li><b>Ways to reply:</b> three options, always in the same styles: Curious &amp; Warm, Direct &amp; Intentional, Playful Lightness. <b>Use This Reply</b> calls your <code>onInsertReply</code>.</li>
+      <li><b>A safety note</b> appears only when a chat shows a money request, threats or coercion.</li>
+    </ol>
+    <div class="sheet" aria-label="Sample of the agent sheet">
+      <span class="tag">Sample content</span>
+      <div class="card pulse"><div class="ring">64</div><div><div class="eyebrow">Compatibility Pulse</div><b>Warm and curious, but vague on plans.</b></div></div>
+      <div class="card"><div class="eyebrow">Looking for: Life partner</div><b style="color:var(--warn)">Partly matches what they say they want</b></div>
+      <div class="card"><b style="color:var(--good)"><span class="dot" style="background:var(--good)"></span>Remembers details</b><q>How did the speech go?</q><span style="color:var(--muted)">Following up shows real attention.</span></div>
+      <div class="card"><div class="eyebrow" style="color:var(--accent)">Direct &amp; Intentional</div>I'm enjoying this. Want to pick a day this week for coffee?<div class="use">Use This Reply</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="events">
+  <h2>Events</h2>
+  <p>Pass <code>onEvent</code> to feed your own analytics. Events never contain message or profile content.</p>
+  <div class="tbl"><table>
+    <tr><th>Event</th><th>When</th></tr>
+    <tr><td><code>presented</code></td><td>The sheet opened.</td></tr>
+    <tr><td><code>analysisCompleted(compatibilityScore)</code></td><td>A result was shown.</td></tr>
+    <tr><td><code>replyInserted(style)</code></td><td>The member chose a reply. This is your engagement metric.</td></tr>
+    <tr><td><code>failed(code)</code></td><td>The analysis could not be completed. Codes are listed under Errors.</td></tr>
+    <tr><td><code>dismissed</code></td><td>The sheet closed.</td></tr>
+  </table></div>
+</section>
+
+<section id="testing">
+  <h2>Test and go live</h2>
+  <h3>While you build</h3>
+  <ul>
+    <li>Use your <code>fc_test_…</code> key. Every call returns the same sample result within a second, at no charge.</li>
+    <li>Check that the chosen reply lands in your message box and that the sheet follows your light and dark modes.</li>
+    <li>Pass an empty thread once to see the "nothing to look at yet" state.</li>
+  </ul>
+  <h3>Before release</h3>
+  <ol>
+    <li>Switch to your <code>fc_live_…</code> key in release builds only.</li>
+    <li>Run a few real conversations and read the results as a member would.</li>
+    <li>Confirm your privacy policy covers AI analysis of conversations (see <a href="#privacy">Privacy</a>).</li>
+    <li>Send us the bundle IDs and package names that should be allowed to use your key.</li>
+    <li>Ask us to enable billing if you expect to pass 1,000 scans. Without it, scans stop when the free ones run out.</li>
+  </ol>
+</section>
+
+<section id="api">
+  <h2>REST API</h2>
+  <p>The SDKs call this for you. Use it directly for a web client, or from your backend when you proxy requests. If you call it yourself, remove personal identifiers from the text first; the API also scrubs phone numbers, emails, links and handles on arrival.</p>
+  <div class="code"><div class="cap">Request</div><pre><code>curl https://flagcheck-agent-api.lanhuhoa.workers.dev/v1/agent/analyze \
+  -H <span class="s">"X-Partner-API-Key: fc_test_..."</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{
+    "match_context": {
+      "stated_intent": "Life partner",
+      "profile_prompts": [{ "prompt": "A life goal of mine", "answer": "Build a home full of friends" }],
+      "recent_messages": [
+        { "sender": "match", "text": "How did the speech go?" },
+        { "sender": "user",  "text": "Great! Coffee Saturday?" }
+      ]
+    },
+    "app_vibe": "Thoughtful and warm"
+  }'</span></code></pre></div>
+  <div class="code"><div class="cap">200 response</div><pre><code>{
+  <span class="k">"compatibility_pulse"</span>: { "score": 64, "headline": "Warm and curious, but vague on plans." },
+  <span class="k">"green_flags"</span>: [
+    { "title": "Remembers details", "evidence_quote": "How did the speech go?", "why_it_matters": "..." }
+  ],
+  <span class="k">"yellow_or_red_flags"</span>: [
+    { "severity": "yellow", "category": "breadcrumbing", "evidence_quote": "...", "explanation": "..." }
+  ],
+  <span class="k">"profile_vs_chat_consistency"</span>: { "stated_intent": "Life partner", "alignment": "mixed", "summary": "..." },
+  <span class="k">"intentional_reply_suggestions"</span>: [
+    { "style": "Curious &amp; Warm", "text": "..." },
+    { "style": "Direct &amp; Intentional", "text": "..." },
+    { "style": "Playful Lightness", "text": "..." }
+  ],
+  <span class="k">"safety_note"</span>: null,
+  <span class="k">"meta"</span>: { "request_id": "...", "scan_type": "thread+profile", "environment": "live",
+            "messages_analyzed": 2, "scans_this_month": 1, "free_scans_remaining": 999, "billable": false }
+}</code></pre></div>
+  <div class="tbl"><table>
+    <tr><th>Field</th><th>Always true</th></tr>
+    <tr><td><code>compatibility_pulse.score</code></td><td>Integer from 0 to 100.</td></tr>
+    <tr><td><code>severity</code></td><td><code>yellow</code> or <code>red</code>.</td></tr>
+    <tr><td><code>category</code></td><td><code>love_bombing</code>, <code>breadcrumbing</code>, <code>emotional_unavailability</code>, <code>low_effort</code>, <code>boundary_pushing</code>, <code>pressure_or_urgency</code>, <code>inconsistency</code>, <code>disrespect</code>, <code>scam_or_catfish</code> or <code>other</code>.</td></tr>
+    <tr><td><code>alignment</code></td><td><code>aligned</code>, <code>mixed</code>, <code>misaligned</code> or <code>not_enough_info</code>.</td></tr>
+    <tr><td><code>intentional_reply_suggestions</code></td><td>Exactly three, in the order shown.</td></tr>
+    <tr><td>Flag arrays</td><td>Up to 6 items each. They can be empty.</td></tr>
+  </table></div>
+  <h3>Other endpoints</h3>
+  <div class="tbl"><table>
+    <tr><td><code>GET /v1/usage</code></td><td>Your scans this month, free scans remaining, billable scans and the amount due. Send your key in <code>X-Partner-API-Key</code>.</td></tr>
+    <tr><td><code>GET /v1/health</code></td><td>Returns <code>{"status":"ok"}</code>. No key needed.</td></tr>
+  </table></div>
+</section>
+
+<section id="errors">
+  <h2>Errors and limits</h2>
+  <p>Errors are JSON: <code>{ "error": { "code", "message" }, "request_id" }</code>. The SDKs turn these into plain wording for members and never show keys, prices or your account status.</p>
+  <div class="tbl"><table>
+    <tr><th>Status</th><th>Code</th><th>What to do</th></tr>
+    <tr><td class="n">400</td><td><code>invalid_request</code>, <code>invalid_json</code></td><td>Fix the body. The message names the field.</td></tr>
+    <tr><td class="n">401</td><td><code>invalid_api_key</code></td><td>Check the <code>X-Partner-API-Key</code> header.</td></tr>
+    <tr><td class="n">402</td><td><code>payment_required</code></td><td>Your free scans are used. Ask us to enable billing.</td></tr>
+    <tr><td class="n">403</td><td><code>partner_suspended</code>, <code>app_not_allowed</code></td><td>Contact us, or send the app ID that should be allowed.</td></tr>
+    <tr><td class="n">413</td><td><code>payload_too_large</code></td><td>Send fewer messages or a smaller screenshot.</td></tr>
+    <tr><td class="n">422</td><td><code>content_declined</code></td><td>The content could not be analyzed. Not charged.</td></tr>
+    <tr><td class="n">429</td><td><code>rate_limited</code></td><td>Wait for the seconds in <code>Retry-After</code>, then retry.</td></tr>
+    <tr><td class="n">429</td><td><code>quota_exceeded</code></td><td>The monthly spending cap you asked for was reached.</td></tr>
+    <tr><td class="n">502–504</td><td><code>bad_model_output</code>, <code>upstream_error</code>, <code>upstream_busy</code>, <code>upstream_timeout</code></td><td>Retry. Not charged.</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Limit</th><th>Value</th></tr>
+    <tr><td>Messages per request</td><td class="n">60, up to 2,000 characters each</td></tr>
+    <tr><td>Conversation analyzed</td><td class="n">The most recent 8,000 characters; older messages are skipped</td></tr>
+    <tr><td>Profile prompts</td><td class="n">10, up to 600 characters each, 3,000 in total</td></tr>
+    <tr><td>Screenshot</td><td class="n">1 image (JPEG, PNG or WebP)</td></tr>
+    <tr><td>Requests per minute</td><td class="n">60 by default; higher on request</td></tr>
+    <tr><td>Typical response time</td><td class="n">Several seconds; allow up to 75</td></tr>
+  </table></div>
+</section>
+
+<style>
+.price{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 18px}
+.price div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.price b{display:block;font:700 2.100rem var(--display);color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.price span{color:var(--muted);font-size:.93rem}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end}
+.calc label{display:flex;flex-direction:column;gap:5px;font-size:.85rem;color:var(--muted)}
+.calc input{font:500 1rem var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;font-variant-numeric:tabular-nums}
+.calc output{font:700 1.6rem var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc small{grid-column:1/-1;color:var(--muted)}
+@media (max-width:620px){.price,.calc{grid-template-columns:1fr}}
+</style>
+<section id="pricing">
+  <h2>Pricing</h2>
+  <div class="price">
+    <div><b>1,000</b><span>scans free to start, once per account</span></div>
+    <div><b>$0.20</b><span>per scan after that</span></div>
+  </div>
+  <ul>
+    <li>A scan is one successful analysis. Opening the sheet, the consent notice and failed requests are not scans.</li>
+    <li>Test-key calls are never counted or charged.</li>
+    <li>Scans stop at the end of your free 1,000 until billing is enabled on your account. Nothing is charged without it.</li>
+    <li>You can ask for a monthly cap on scans to limit spend.</li>
+    <li>Check your usage and amount due at any time with <code>GET /v1/usage</code>.</li>
+  </ul>
+  <h3>Estimate a month</h3>
+  <form class="calc" id="calc">
+    <label for="calc-scans">Scans this month<input id="calc-scans" type="number" min="0" step="100" value="5000" inputmode="numeric"></label>
+    <label for="calc-free">Free scans you have left<input id="calc-free" type="number" min="0" max="1000" step="100" value="1000" inputmode="numeric"></label>
+    <output id="calc-out" for="calc-scans calc-free" aria-live="polite"></output>
+    <small id="calc-note"></small>
+  </form>
+</section>
+
+<section id="privacy">
+  <h2>Privacy</h2>
+  <h3>What the SDK and API do</h3>
+  <ul>
+    <li>Phone numbers, email addresses, links and @handles are removed from all text on the device, and again when the request arrives.</li>
+    <li>The match's first name is used for the sheet title only. It is not transmitted. No member identifier is sent.</li>
+    <li>Screenshots have the same identifiers and the header strip blacked out on the device. A screenshot that cannot be checked is not sent.</li>
+    <li>FlagCheck does not store conversation content, profile content or images. We record your scan counts, response status and response time, which is what billing and reliability need.</li>
+    <li>Analysis is performed by a third-party AI model provider (Anthropic), which processes each request under its own terms.</li>
+  </ul>
+  <h3>What you need to do</h3>
+  <ul>
+    <li>Tell members in your privacy policy that messages in a conversation may be analyzed by an AI service when either participant uses the agent. A conversation has two people in it and only one of them opens the sheet.</li>
+    <li>Keep the built-in consent notice on unless your own onboarding collects this consent.</li>
+    <li>Offer the agent to adults only.</li>
+    <li>Have your counsel review the feature for the regions you operate in.</li>
+  </ul>
+  <p class="note warn"><b>Limits of redaction.</b> It catches patterned identifiers. It cannot recognize a surname, workplace or address written in an ordinary sentence. Results are AI-generated, can be wrong, and are presented to members as one perspective, never as a verdict on a person.</p>
+  <h3>Keeping your key safe</h3>
+  <p>A key shipped inside a mobile app can be extracted. Your key is restricted to your app IDs and rate-limited, which limits misuse. For stronger protection, set <code>baseURL</code> to an endpoint on your own backend that adds the key and forwards the request, and require your own member session there.</p>
+</section>
+
+<section id="help">
+  <h2>Help</h2>
+  <div class="tbl"><table>
+    <tr><th>Symptom</th><th>Likely cause</th></tr>
+    <tr><td>The sheet says the agent isn't available</td><td>Wrong or missing key, the app ID is not on your allow list, or free scans ran out without billing. Check <code>onEvent</code> for the <code>failed</code> code.</td></tr>
+    <tr><td>Nothing happens on <code>present</code></td><td><code>configure</code> was not called first.</td></tr>
+    <tr><td>Results never change</td><td>You are using the test key, which always returns the sample.</td></tr>
+    <tr><td>A flag you expected is missing</td><td>Flags without a verifiable quote are dropped. Early or short chats produce few flags by design.</td></tr>
+    <tr><td>Screenshot scans fail on Android</td><td>Google Play services has not finished downloading the text model. It installs with your app and is usually ready within minutes.</td></tr>
+  </table></div>
+  <p>Questions, higher rate limits or billing: <a href="mailto:lnh.creativestudio@gmail.com">lnh.creativestudio@gmail.com</a> (lnh.creativestudio@gmail.com). Include the <code>request_id</code> from a failed response when you have one.</p>
+  <p style="color:var(--muted);font-size:.85rem;margin-top:28px">FlagCheckKit 1.0.0. Android and Google Play are trademarks of Google LLC. iOS and Xcode are trademarks of Apple Inc.</p>
+</section>
+
+</main>
+</div>
+
+<script>
+// Platform tabs: one choice applies to every iOS/Android block on the page.
+(function () {
+  var tabs = document.querySelectorAll('[data-tab]');
+  function show(name) {
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.tab === name)); });
+    document.querySelectorAll('[data-platform]').forEach(function (el) { el.hidden = el.dataset.platform !== name; });
+    try { localStorage.setItem('fck-platform', name); } catch (e) {}
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.tab); }); });
+  var saved = null;
+  try { saved = localStorage.getItem('fck-platform'); } catch (e) {}
+  if (saved === 'android') show('android');
+})();
+
+// Copy buttons on code samples.
+document.querySelectorAll('.code').forEach(function (block) {
+  var button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = 'Copy';
+  button.addEventListener('click', function () {
+    var text = block.querySelector('pre').innerText;
+    var done = function (label) { button.textContent = label; setTimeout(function () { button.textContent = 'Copy'; }, 1400); };
+    try { navigator.clipboard.writeText(text).then(function () { done('Copied'); }, function () { done('Select and copy'); }); }
+    catch (e) { done('Select and copy'); }
+  });
+  block.appendChild(button);
+});
+
+// Sidebar: highlight the section being read.
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function mark() {
+    var current = 0;
+    sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 140) current = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === current); });
+  }
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+})();
+
+// Cost estimate. Whole cents, so the figure never shows floating-point noise.
+(function () {
+  var PRICE_CENTS = 20;
+  var scans = document.getElementById('calc-scans'), free = document.getElementById('calc-free');
+  var out = document.getElementById('calc-out'), note = document.getElementById('calc-note');
+  function count(el, max) { var n = Math.floor(Number(el.value)); return isFinite(n) && n > 0 ? Math.min(n, max) : 0; }
+  function update() {
+    var total = count(scans, 100000000), left = count(free, 1000);
+    var billable = Math.max(0, total - left);
+    var cents = billable * PRICE_CENTS;
+    out.textContent = '$' + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    note.textContent = Math.min(total, left).toLocaleString('en-US') + ' free + ' + billable.toLocaleString('en-US') + ' billable scans × $0.20';
+  }
+  scans.addEventListener('input', update);
+  free.addEventListener('input', update);
+  document.getElementById('calc').addEventListener('submit', function (e) { e.preventDefault(); });
+  update();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
