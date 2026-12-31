@@ -32,23 +32,25 @@
   <nav class="nav">
     <a class="brand" href="index.html"><img src="assets/apple-touch-icon.png" alt="">FlagCheck</a>
     <div class="nav-links">
+      <a href="#demo">Demo</a>
       <a href="#how">How it works</a>
       <a href="#privacy">Privacy</a>
       <a href="#pricing">Pricing</a>
       <a href="support.html">Support</a>
-      <a href="#download">Download</a>
+      <a class="nav-cta" href="#download" data-smart>Try 5 free scans</a>
     </div>
   </nav>
 
   <header class="hero">
     <div>
+      <p class="eyebrow">5 free scans · No account · No card</p>
       <h1>Red flag<br><span class="grad">or just busy?</span></h1>
-      <p class="lead">FlagCheck reads your dating chats and profiles and tells you what the texts actually show. In seconds, without the 2 AM spiral.</p>
+      <p class="lead">Stop rereading that text. FlagCheck shows you what their messages actually say: interested, just busy, or a red flag. Your first 5 scans are free.</p>
       <div class="cta-row">
         <a class="store" href="https://apps.apple.com/us/app/flagcheck-dating-chat-ai/id6849416666" aria-label="Download FlagCheck on the App Store"><small>Download on the</small>App Store</a>
         <a class="store" href="https://play.google.com/store/apps/details?id=com.signalcheck.app" aria-label="Get FlagCheck on Google Play"><small>Get it on</small>Google Play</a>
       </div>
-      <p class="note">For iPhone (iOS 17 or later) and Android (8.0 or later). For adults 18+. <a href="#how">See how it works</a></p>
+      <p class="note"><strong>Nothing to sign up for and nothing to cancel.</strong> Use your 5 scans, then decide. <a href="#demo">Watch it decode a chat</a><br>For iPhone (iOS 17 or later) and Android (8.0 or later). For adults 18+.</p>
     </div>
     <div class="phones" aria-hidden="true">
       <div class="phone a"><img src="assets/screen-result.jpg" alt=""></div>
@@ -57,6 +59,39 @@
       <img class="bubble two" src="assets/photo-green.jpg" alt="">
     </div>
   </header>
+
+  <section id="demo">
+    <h2>See it work before you download</h2>
+    <p class="sub">Pick a sample chat and decode it. In the app, FlagCheck does this with your own conversations.</p>
+    <div class="demo">
+      <div class="demo-chat">
+        <div class="demo-tabs" role="tablist" aria-label="Sample chat">
+          <button role="tab" aria-selected="true" data-demo="mixed">Mixed signals</button>
+          <button role="tab" aria-selected="false" data-demo="keen">Real interest</button>
+        </div>
+        <div class="demo-thread" id="demo-thread" aria-live="polite"></div>
+        <button class="demo-go" id="demo-go" type="button">Decode this chat</button>
+        <p class="demo-label">Sample conversation and sample result, written for this page.</p>
+      </div>
+      <div class="demo-result" id="demo-result" aria-live="polite">
+        <div class="demo-wait" id="demo-wait">The read appears here.<br>Tap <strong>Decode this chat</strong>.</div>
+        <div id="demo-out" hidden>
+          <div class="demo-head"><div><div class="demo-eye">Verdict</div><h3 id="demo-verdict"></h3></div><div class="demo-score" id="demo-score"></div></div>
+          <div class="demo-eye">Reality Check</div>
+          <div class="demo-bar"><span>Genuine interest</span><b id="demo-g"></b><i><u id="demo-gb" style="background:var(--green)"></u></i></div>
+          <div class="demo-bar"><span>Innocent or just busy</span><b id="demo-b"></b><i><u id="demo-bb" style="background:var(--amber)"></u></i></div>
+          <div class="demo-bar"><span>Red flag or low effort</span><b id="demo-r"></b><i><u id="demo-rb" style="background:var(--red)"></u></i></div>
+          <div id="demo-flags"></div>
+          <div class="demo-eye">A reply you could send</div>
+          <div class="demo-reply" id="demo-reply"></div>
+          <div class="cta-row" style="margin-top:18px">
+            <a class="store" href="https://apps.apple.com/us/app/flagcheck-dating-chat-ai/id6849416666"><small>Try it on your own chat</small>App Store</a>
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.signalcheck.app"><small>Try it on your own chat</small>Google Play</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section>
     <h2>Sound familiar?</h2>
@@ -133,23 +168,55 @@
     </div>
   </section>
 
+  <section id="promises">
+    <h2>Three things we will never do</h2>
+    <p class="sub">These are written into our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Use</a>, so you can hold us to them.</p>
+    <div class="grid three">
+      <div class="card promise"><div class="never">Never</div><h3>Keep your chats</h3><p>Nothing you scan is saved on our servers. There is no account and no cloud history to leak.</p></div>
+      <div class="card promise"><div class="never">Never</div><h3>Sell your data or show you ads</h3><p>No advertising, no trackers, no profile built from your love life.</p></div>
+      <div class="card promise"><div class="never">Never</div><h3>Hold your history hostage</h3><p>Everything you saved stays readable without a subscription, and one tap deletes it all.</p></div>
+    </div>
+    <h3 class="limits-title">And what FlagCheck can't do</h3>
+    <ul class="limits">
+      <li>It can't know anyone's heart. It reads the messages you scan and gives an AI interpretation that can be wrong.</li>
+      <li>It is not a background check. It never looks anyone up or contacts them.</li>
+      <li>It can't spot every personal detail. A name typed inside a message is not blacked out, which is why you preview what is sent.</li>
+      <li>It is not safety or professional advice. If you feel unsafe, trust that over any score.</li>
+    </ul>
+  </section>
+
   <section id="pricing">
-    <h2>Pricing</h2>
-    <p class="sub">Your first 5 scans are free. After that, one subscription gives you unlimited scans.</p>
-    <div class="grid two">
+    <h2>Try it free. Pay only if it earns it.</h2>
+    <p class="sub">Your first 5 scans cost nothing and ask for nothing. Keep going only if they were worth it.</p>
+    <div class="grid three">
+      <div class="card price free">
+        <span class="badge ghost">START HERE</span>
+        <h3>Free</h3>
+        <div class="amount">$0</div>
+        <div class="per">5 full scans</div>
+        <p>No account. No card. Nothing renews.</p>
+      </div>
       <div class="card featured price">
-        <span class="badge">BEST VALUE</span>
+        <span class="badge">LOWEST COST PER WEEK</span>
         <h3>Annual</h3>
-        <div class="amount">$39.99</div>
-        <div class="per">per year</div>
+        <div class="amount">$39.99 <span>per year</span></div>
+        <div class="amount alt">$0.77 <span>per week</span></div>
+        <p>Unlimited scans. Costs less than six weeks of Weekly.</p>
       </div>
       <div class="card price">
-        <h3 style="margin-top:34px">Weekly</h3>
-        <div class="amount">$6.99</div>
-        <div class="per">per week</div>
+        <span class="badge ghost">ONE SITUATION</span>
+        <h3>Weekly</h3>
+        <div class="amount">$6.99 <span>per week</span></div>
+        <div class="amount alt">$363.48 <span>if kept a full year</span></div>
+        <p>Unlimited scans. Cancel as soon as it's sorted.</p>
       </div>
     </div>
-    <p class="note">The 5 free scans need no payment details and no account. Prices in USD and may vary by country. Subscriptions are bought in the app through the App Store or Google Play and renew automatically until cancelled in your store account settings. See the <a href="terms.html">Terms of Use</a>.</p>
+    <p class="note"><strong>Which one?</strong> Sorting out one confusing situation: Weekly, then cancel. Dating regularly: Annual is the cheaper choice from week six. Both plans do exactly the same thing.</p>
+    <p class="note">You cancel in your App Store or Google Play subscription settings, the same place you subscribed, in a few taps. The subscription has no free trial; the 5 free scans are yours either way. Prices in USD and may vary by country. Subscriptions renew automatically until cancelled. See the <a href="terms.html">Terms of Use</a>.</p>
+    <div class="cta-row center" style="margin-top:22px">
+      <a class="store" href="https://apps.apple.com/us/app/flagcheck-dating-chat-ai/id6849416666"><small>Start with 5 free scans</small>App Store</a>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.signalcheck.app"><small>Start with 5 free scans</small>Google Play</a>
+    </div>
   </section>
 
   <section>
@@ -167,8 +234,8 @@
   </section>
 
   <section class="get" id="download">
-    <h2>Get FlagCheck</h2>
-    <p class="sub">Decode your next confusing text in seconds, on iPhone or Android.</p>
+    <h2>The next confusing text is coming.<br><span class="grad">Have an answer ready.</span></h2>
+    <p class="sub">5 free scans. No account, no card, nothing to cancel. On iPhone and Android.</p>
     <div class="cta-row center">
         <a class="store" href="https://apps.apple.com/us/app/flagcheck-dating-chat-ai/id6849416666" aria-label="Download FlagCheck on the App Store"><small>Download on the</small>App Store</a>
         <a class="store" href="https://play.google.com/store/apps/details?id=com.signalcheck.app" aria-label="Get FlagCheck on Google Play"><small>Get it on</small>Google Play</a>
@@ -187,5 +254,77 @@
   </footer>
 
 </div>
+<a class="sticky-cta" href="#download" data-smart>Try 5 scans free<small>No account · No card</small></a>
+<script>
+(function () {
+  var IOS = "https://apps.apple.com/us/app/flagcheck-dating-chat-ai/id6849416666", AND = "https://play.google.com/store/apps/details?id=com.signalcheck.app";
+  // On a phone, the "try" buttons go straight to that phone's store.
+  var ua = navigator.userAgent || "";
+  var store = /iPhone|iPad|iPod/.test(ua) ? IOS : /Android/.test(ua) ? AND : null;
+  if (store) document.querySelectorAll("[data-smart]").forEach(function (a) { a.href = store; });
+
+  var SAMPLES = {
+    mixed: {
+      thread: [["them", "hey sorry been so busy this week"], ["you", "no worries! still on for friday?"], ["them", "ill let u know"]],
+      verdict: "Breadcrumbing Alert", score: 38, bars: [22, 31, 47],
+      flags: [["red", "Vague on plans", "ill let u know", "A direct question about Friday gets no day and no counter-offer."],
+              ["green", "Acknowledges the gap", "sorry been so busy", "They noticed the silence and named it, which is more than ghosting."]],
+      reply: "No stress. I'm free Friday or Sunday, which works?"
+    },
+    keen: {
+      thread: [["them", "how did the interview go?? been thinking about it all day"], ["you", "got it!! i start monday"], ["them", "KNEW IT. dinner thursday to celebrate? my treat"]],
+      verdict: "Genuinely Into You", score: 88, bars: [81, 14, 5],
+      flags: [["green", "Follows up on your life", "how did the interview go??", "Remembering what matters to you is real attention."],
+              ["green", "Makes a concrete plan", "dinner thursday to celebrate?", "A day, a reason and an offer. No guessing needed."]],
+      reply: "Thursday works. You pick the place, I'll pick dessert."
+    }
+  };
+  var current = "mixed", timer = null;
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function showThread() {
+    var box = $("demo-thread"); box.textContent = "";
+    SAMPLES[current].thread.forEach(function (m) { box.appendChild(el("div", "msg " + m[0], m[1])); });
+    $("demo-out").hidden = true; $("demo-wait").hidden = false;
+    $("demo-wait").innerHTML = "The read appears here.<br>Tap <strong>Decode this chat</strong>.";
+    $("demo-go").disabled = false; $("demo-go").textContent = "Decode this chat";
+  }
+  function showResult() {
+    var d = SAMPLES[current];
+    $("demo-verdict").textContent = d.verdict;
+    var sc = $("demo-score"); sc.textContent = d.score;
+    sc.style.color = d.score >= 70 ? "var(--green)" : d.score >= 40 ? "var(--amber)" : "var(--red)";
+    ["g", "b", "r"].forEach(function (k, i) { $("demo-" + k).textContent = d.bars[i] + "%"; $("demo-" + k + "b").style.width = "0%"; });
+    var flags = $("demo-flags"); flags.textContent = "";
+    d.flags.forEach(function (f) {
+      var card = el("div", "demo-flag " + f[0]);
+      card.appendChild(el("b", null, (f[0] === "red" ? "Red flag: " : "Green flag: ") + f[1]));
+      card.appendChild(el("q", null, f[2]));
+      card.appendChild(el("span", null, f[3]));
+      flags.appendChild(card);
+    });
+    $("demo-reply").textContent = d.reply;
+    $("demo-wait").hidden = true; $("demo-out").hidden = false;
+    $("demo-go").disabled = false; $("demo-go").textContent = "Decode again";
+    requestAnimationFrame(function () { ["g", "b", "r"].forEach(function (k, i) { $("demo-" + k + "b").style.width = d.bars[i] + "%"; }); });
+  }
+  $("demo-go").addEventListener("click", function () {
+    clearTimeout(timer);
+    $("demo-go").disabled = true; $("demo-go").textContent = "Reading between the lines…";
+    $("demo-out").hidden = true; $("demo-wait").hidden = false; $("demo-wait").textContent = "Reading between the lines…";
+    timer = setTimeout(showResult, 900);
+  });
+  document.querySelectorAll("[data-demo]").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      clearTimeout(timer);
+      current = tab.dataset.demo;
+      document.querySelectorAll("[data-demo]").forEach(function (t) { t.setAttribute("aria-selected", String(t === tab)); });
+      showThread();
+    });
+  });
+  showThread();
+})();
+</script>
 </body>
 </html>
