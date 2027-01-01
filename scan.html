@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scan a chat online | FlagCheck</title>
+  <meta name="description" content="Paste a dating conversation and get an AI read in seconds: verdict, red and green flags, and reply ideas. One free scan, no account.">
+  <link rel="canonical" href="https://lanhuhoa-ai.github.io/FlagCheck-Dating-Chat-AI/scan.html">
+  <meta name="theme-color" content="#0d0d17">
+  <meta property="og:title" content="Scan a chat online | FlagCheck">
+  <meta property="og:description" content="Red flag or just busy? Paste the chat and find out. One free scan, no account.">
+  <meta property="og:image" content="https://lanhuhoa-ai.github.io/FlagCheck-Dating-Chat-AI/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .scan-wrap { max-width: 760px; margin: 0 auto; padding: 24px 0 80px; }
+    .scan-wrap h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: 8px 0 12px; }
+    .chip { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; background: rgba(77, 217, 140, 0.14); color: var(--green); }
+    .chip.warn { background: rgba(255, 191, 77, 0.14); color: var(--amber); }
+    .panel { background: var(--card); border: 1px solid var(--stroke); border-radius: var(--radius); padding: 22px; margin-top: 18px; }
+    .seg { display: inline-flex; gap: 6px; margin-bottom: 14px; }
+    .seg button, .linkish { font: inherit; cursor: pointer; }
+    .seg button { color: var(--muted); background: none; border: 1px solid var(--stroke); border-radius: 999px; padding: 7px 16px; font-weight: 600; }
+    .seg button[aria-pressed="true"] { color: #fff; border-color: var(--pink); background: rgba(255, 92, 133, 0.18); }
+    textarea, input[type=text] { width: 100%; font: inherit; color: var(--text); background: rgba(0, 0, 0, 0.25); border: 1px solid var(--stroke); border-radius: 14px; padding: 12px 14px; }
+    textarea { min-height: 190px; resize: vertical; line-height: 1.45; }
+    .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+    details.sent { margin-top: 12px; color: var(--muted); font-size: 0.9rem; }
+    details.sent pre { white-space: pre-wrap; overflow-wrap: anywhere; background: rgba(0, 0, 0, 0.3); border-radius: 12px; padding: 12px; margin: 8px 0 0; font: inherit; color: var(--text); max-height: 220px; overflow: auto; }
+    .consent { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0; font-size: 0.92rem; color: var(--muted); }
+    .consent input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--pink); flex: none; }
+    .consent a, .panel a { color: var(--pink); }
+    .go { width: 100%; font: inherit; font-weight: 800; font-size: 1.1rem; color: #fff; background: var(--gradient); border: 0; border-radius: 16px; padding: 15px; cursor: pointer; }
+    .go[disabled] { opacity: 0.55; cursor: default; }
+    .msgline { min-height: 1.4em; margin: 12px 0 0; font-size: 0.95rem; }
+    .msgline.err { color: var(--amber); } .msgline.ok { color: var(--green); }
+    .res-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .res-head h2 { margin: 2px 0 0; font-size: 1.7rem; }
+    .score { font-size: 2.4rem; font-weight: 800; }
+    .eye { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin: 18px 0 6px; }
+    .bar { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 0.95rem; margin-bottom: 9px; }
+    .bar i { grid-column: 1 / -1; height: 9px; border-radius: 9px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .bar u { display: block; height: 100%; border-radius: 9px; }
+    .flag { border-radius: 14px; padding: 12px 14px; margin-top: 10px; display: flex; flex-direction: column; gap: 3px; }
+    .flag.red { background: rgba(255, 92, 92, 0.12); } .flag.red b { color: var(--red); }
+    .flag.green { background: rgba(77, 217, 140, 0.12); } .flag.green b { color: var(--green); }
+    .flag q { font-style: italic; } .flag span { color: var(--muted); font-size: 0.92rem; }
+    .reply { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+    .reply div { flex: 1; min-width: 0; }
+    .reply small { display: block; color: var(--pink); font-weight: 700; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.06em; }
+    .reply p { margin: 2px 0 0; background: #1e8bff; border-radius: 16px; padding: 9px 13px; display: inline-block; }
+    .linkish { background: none; border: 1px solid var(--stroke); color: var(--pink); border-radius: 10px; padding: 8px 12px; font-weight: 600; }
+    .options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+    .opt { border: 1px solid var(--stroke); border-radius: 18px; padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+    .opt.best { border-color: var(--green); }
+    .opt b { font-size: 1.6rem; } .opt span { color: var(--muted); font-size: 0.88rem; }
+    .opt button, .opt a.btn { margin-top: auto; font: inherit; font-weight: 800; color: #0d0d17; background: #fff; border: 0; border-radius: 12px; padding: 11px; cursor: pointer; text-decoration: none; display: block; }
+    .coderow { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .coderow input { flex: 1; min-width: 200px; text-transform: uppercase; }
+    .codebox { font-family: ui-monospace, Menlo, monospace; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em; overflow-wrap: anywhere; }
+    [hidden] { display: none !important; }
+    @media (max-width: 700px) { .options { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a class="brand" href="index.html"><img src="assets/apple-touch-icon.png" alt="">FlagCheck</a>
+    <div class="nav-links">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+    </div>
+  </nav>
+
+  <main class="scan-wrap">
+    <span class="chip" id="chip">Checking…</span>
+    <h1>Red flag or just busy?<br><span class="grad">Paste the chat and find out.</span></h1>
+    <p class="sub">One free scan, right here. No account, no app, no card.</p>
+
+    <div class="panel" id="paid-panel" hidden>
+      <div class="eye" style="margin-top:0">Your access code</div>
+      <div class="codebox" id="code-text"></div>
+      <p class="note" style="margin:8px 0 0">Save this code. It holds your scans, works on any device, and is also on your payment receipt. Anyone who has it can use it.</p>
+      <div class="coderow">
+        <button class="linkish" id="code-copy" type="button">Copy code</button>
+        <button class="linkish" id="code-forget" type="button">Use a different code</button>
+      </div>
+    </div>
+
+    <form class="panel" id="form">
+      <div class="seg" role="group" aria-label="What are you scanning?">
+        <button type="button" data-mode="chat" aria-pressed="true">A conversation</button>
+        <button type="button" data-mode="profile" aria-pressed="false">A profile or bio</button>
+      </div>
+      <label for="scan-text" class="eye" style="display:block;margin-top:0">Paste it here</label>
+      <textarea id="scan-text" maxlength="6000" placeholder="them: hey sorry been so busy this week&#10;me: no worries! still on for friday?&#10;them: ill let u know"></textarea>
+      <div class="row"><span>Mark who said what if you can, for example “me:” and “them:”.</span><span id="count">0 / 6,000</span></div>
+      <details class="sent">
+        <summary>See exactly what gets sent</summary>
+        <pre id="sent-preview">Nothing yet.</pre>
+        <p style="margin:8px 0 0">Phone numbers, emails, links and @handles are replaced with [redacted] in your browser before sending. Names typed in the text are not detected, so remove any you want kept private.</p>
+      </details>
+      <label class="consent"><input type="checkbox" id="scan-consent"><span>I'm 18 or over, this is my own conversation or a profile shown to me, and I agree the text above is sent for AI analysis as described in the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</span></label>
+      <button class="go" id="go" type="submit" disabled>Decode</button>
+      <p class="msgline" id="msg" role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="panel" id="result" hidden aria-live="polite">
+      <div class="res-head"><div><div class="eye" style="margin-top:0">Verdict</div><h2 id="r-verdict"></h2></div><div class="score" id="r-score"></div></div>
+      <div class="eye">Reality Check</div>
+      <div class="bar"><span>Genuine interest</span><b id="r-g"></b><i><u id="r-gb" style="background:var(--green)"></u></i></div>
+      <div class="bar"><span>Innocent or just busy</span><b id="r-b"></b><i><u id="r-bb" style="background:var(--amber)"></u></i></div>
+      <div class="bar"><span>Red flag or low effort</span><b id="r-r"></b><i><u id="r-rb" style="background:var(--red)"></u></i></div>
+      <div class="eye">What's really going on</div>
+      <p id="r-subtext" style="margin:0"></p>
+      <p class="note" style="margin:8px 0 0">Effort balance: <strong id="r-effort"></strong></p>
+      <div id="r-flags"></div>
+      <div class="eye">What to say back</div>
+      <div id="r-replies"></div>
+      <p class="note">AI-generated from the text you pasted. It can be wrong. Use it as one input, not a verdict on a person. This result is not saved anywhere; copy what you want to keep.</p>
+    </section>
+
+    <section class="panel" id="locked" hidden>
+      <h2 style="font-size:1.6rem;margin:0 0 6px" id="locked-title">You've used your free web scan</h2>
+      <p class="sub" style="margin:0">Keep going whichever way suits you.</p>
+      <div class="options">
+        <div class="opt best"><span>In the app</span><b>5 free</b><span>More free scans, screenshots, and dossiers that track each person.</span>
+          <a class="btn" id="app-link" href="index.html#download">Get the app</a></div>
+        <div class="opt"><span>On this website</span><b>10 scans · $3</b><span>$0.30 a scan. One-time payment. No subscription.</span>
+          <button type="button" data-pack="10">Buy 10 scans</button></div>
+        <div class="opt"><span>On this website</span><b>20 scans · $5</b><span>$0.25 a scan. One-time payment. No subscription.</span>
+          <button type="button" data-pack="20">Buy 20 scans</button></div>
+      </div>
+      <p class="note">Payment is handled by Stripe; we never see your card. Scans don't expire and work on this website only, not in the apps. A failed scan is never charged.</p>
+      <div class="coderow">
+        <label for="code-input" style="position:absolute;left:-9999px">Access code</label>
+        <input type="text" id="code-input" placeholder="Already have a code? FC-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+        <button class="linkish" id="code-use" type="button">Use code</button>
+      </div>
+      <p class="msgline" id="lock-msg" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="support.html">Support</a>
+    </div>
+    <p>FlagCheck provides AI-generated interpretations for personal reflection. It is not professional, psychological or safety advice. If you are in danger, contact your local emergency services.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var API = "https://flagcheck-web-api.lanhuhoa.workers.dev";
+  var IOS = "https://apps.apple.com/us/app/flagcheck-dating-chat-ai/id6849416666";
+  var AND = "https://play.google.com/store/apps/details?id=com.signalcheck.app";
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { mode: "chat", code: null, balance: null, free: false, busy: false, ready: false };
+
+  // ---- remembered access code (this browser only) ----
+  function loadCode() { try { return localStorage.getItem("fc_code"); } catch (e) { return null; } }
+  function saveCode(code) { state.code = code; try { code ? localStorage.setItem("fc_code", code) : localStorage.removeItem("fc_code"); } catch (e) {} }
+
+  // ---- scrub identifiers in the browser before anything is sent ----
+  var patterns = [/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, /(?:https?:\/\/|www\.)\S+/gi,
+    /\b(?:snap(?:chat)?|insta(?:gram)?|ig|tiktok|telegram|whatsapp|discord)\s*[:\-]\s*[A-Z0-9_.]{3,30}/gi];
+  try { patterns.push(new RegExp("(?<![\\w@])@[A-Z0-9_.]{2,30}", "gi")); }
+  catch (e) { patterns.push(/(^|\s)@[A-Z0-9_.]{2,30}/gi); } // older browsers without lookbehind
+  function scrub(text) {
+    var out = text;
+    patterns.forEach(function (p) { out = out.replace(p, "[redacted]"); });
+    return out.replace(/\+?\d[\d\s().-]{5,}\d/g, function (m) { return m.replace(/\D/g, "").length >= 7 ? "[redacted]" : m; });
+  }
+
+  function api(method, path, body) {
+    return fetch(API + path, { method: method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined })
+      .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, status: res.status, data: data }; }); });
+  }
+  function say(el, text, kind) { el.textContent = text || ""; el.className = "msgline" + (kind ? " " + kind : ""); }
+  function errorText(r) { return (r && r.data && r.data.error && r.data.error.message) || "Something went wrong. Please try again."; }
+  function errorCode(r) { return r && r.data && r.data.error && r.data.error.code; }
+
+  // ---- what the visitor can do right now ----
+  function canScan() { return state.free || (state.code && state.balance > 0); }
+  function render() {
+    var chip = $("chip");
+    if (!state.ready) { chip.textContent = "Checking…"; chip.className = "chip"; }
+    else if (state.code && state.balance != null) { chip.textContent = state.balance + (state.balance === 1 ? " scan left" : " scans left"); chip.className = "chip" + (state.balance > 0 ? "" : " warn"); }
+    else if (state.free) { chip.textContent = "1 free scan available"; chip.className = "chip"; }
+    else { chip.textContent = "Free web scan used"; chip.className = "chip warn"; }
+
+    $("paid-panel").hidden = !(state.code && state.balance != null);
+    $("code-text").textContent = state.code || "";
+    $("locked").hidden = !state.ready || canScan();
+    $("locked-title").textContent = state.code && state.balance === 0 ? "Your scans are used up" : "You've used your free web scan";
+
+    var text = $("scan-text").value;
+    $("count").textContent = text.length.toLocaleString("en-US") + " / 6,000";
+    $("sent-preview").textContent = text.trim() ? scrub(text.trim()) : "Nothing yet.";
+    var go = $("go");
+    go.disabled = state.busy || !state.ready || !canScan() || text.trim().length < 10 || !$("scan-consent").checked;
+    go.textContent = state.busy ? "Reading between the lines…" : !state.ready ? "Decode" : canScan() ? (state.code && state.balance > 0 ? "Decode" : "Decode free") : "Decode";
+  }
+
+  function refresh() {
+    return api("GET", "/v1/web/status" + (state.code ? "?code=" + encodeURIComponent(state.code) : "")).then(function (r) {
+      if (!r.ok && (errorCode(r) === "unknown_code" || errorCode(r) === "invalid_code")) { saveCode(null); state.balance = null; return refresh(); }
+      if (!r.ok) throw r;
+      state.free = r.data.free_scan_available; state.balance = r.data.balance; state.ready = true; render();
+    }).catch(function () {
+      state.ready = false; render();
+      $("chip").textContent = "Web scans are unavailable right now"; $("chip").className = "chip warn";
+      say($("msg"), "We couldn't reach the scanner. Try again shortly, or use the app.", "err");
+    });
+  }
+
+  // ---- result ----
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function copyButton(text) {
+    var b = el("button", "linkish", "Copy"); b.type = "button";
+    b.addEventListener("click", function () {
+      var done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Copy"; }, 1400); };
+      try { navigator.clipboard.writeText(text).then(function () { done("Copied"); }, function () { done("Select it"); }); } catch (e) { done("Select it"); }
+    });
+    return b;
+  }
+  function show(result) {
+    var p = result.reality_check_percentages, score = result.overall_safety_score;
+    $("r-verdict").textContent = result.verdict_title;
+    $("r-score").textContent = score;
+    $("r-score").style.color = score >= 70 ? "var(--green)" : score >= 40 ? "var(--amber)" : "var(--red)";
+    [["g", p.genuine_interest], ["b", p.innocent_or_busy], ["r", p.red_flag_behavior]].forEach(function (x) {
+      $("r-" + x[0]).textContent = x[1] + "%"; $("r-" + x[0] + "b").style.width = x[1] + "%";
+    });
+    $("r-subtext").textContent = result.subtext_summary;
+    $("r-effort").textContent = result.effort_balance;
+    var flags = $("r-flags"); flags.textContent = "";
+    [["red", result.red_flags, "Red flags"], ["green", result.green_flags, "Green flags"]].forEach(function (group) {
+      if (!group[1] || !group[1].length) return;
+      flags.appendChild(el("div", "eye", group[2]));
+      group[1].forEach(function (f) {
+        var card = el("div", "flag " + group[0]);
+        card.appendChild(el("b", null, f.label)); card.appendChild(el("q", null, f.quote)); card.appendChild(el("span", null, f.explanation));
+        flags.appendChild(card);
+      });
+    });
+    var replies = $("r-replies"); replies.textContent = "";
+    (result.suggested_replies || []).forEach(function (r) {
+      var row = el("div", "reply"), box = el("div");
+      box.appendChild(el("small", null, r.style)); box.appendChild(el("p", null, r.text));
+      row.appendChild(box); row.appendChild(copyButton(r.text)); replies.appendChild(row);
+    });
+    $("result").hidden = false;
+    $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ---- actions ----
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (state.busy || !canScan()) return;
+    state.busy = true; say($("msg"), ""); render();
+    var body = { text: scrub($("scan-text").value.trim()), scan_mode: state.mode };
+    if (state.code && state.balance > 0) body.code = state.code;
+    api("POST", "/v1/web/scan", body).then(function (r) {
+      if (!r.ok) {
+        var code = errorCode(r);
+        if (code === "free_scan_used") state.free = false;
+        if (code === "no_scans_left") state.balance = 0;
+        say($("msg"), errorText(r), "err");
+        return;
+      }
+      state.free = false;
+      if (r.data.balance != null) state.balance = r.data.balance;
+      show(r.data.result);
+    }).catch(function () {
+      say($("msg"), "We couldn't reach the scanner. Your scan was not used. Try again.", "err");
+    }).then(function () { state.busy = false; render(); });
+  });
+
+  ["input", "change"].forEach(function (ev) { $("form").addEventListener(ev, render); });
+  document.querySelectorAll("[data-mode]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.mode = b.dataset.mode;
+      document.querySelectorAll("[data-mode]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    });
+  });
+
+  document.querySelectorAll("[data-pack]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      say($("lock-msg"), "Opening secure checkout…");
+      var body = { pack: b.dataset.pack };
+      if (state.code && state.balance != null) body.code = state.code;
+      api("POST", "/v1/web/checkout", body).then(function (r) {
+        if (!r.ok) { say($("lock-msg"), errorText(r), "err"); return; }
+        // Remember the code before leaving, so it survives even if the tab is closed during payment.
+        try { localStorage.setItem("fc_pending_code", r.data.code); } catch (e) {}
+        location.href = r.data.url;
+      }).catch(function () { say($("lock-msg"), "We couldn't start the checkout. You have not been charged.", "err"); });
+    });
+  });
+
+  $("code-use").addEventListener("click", function () {
+    var code = $("code-input").value.trim().toUpperCase();
+    if (!/^FC-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) { say($("lock-msg"), "Codes look like FC-XXXX-XXXX-XXXX.", "err"); return; }
+    api("GET", "/v1/web/status?code=" + encodeURIComponent(code)).then(function (r) {
+      if (!r.ok) { say($("lock-msg"), errorText(r), "err"); return; }
+      saveCode(code); state.balance = r.data.balance; state.free = r.data.free_scan_available; $("code-input").value = "";
+      say($("lock-msg"), ""); render();
+    }).catch(function () { say($("lock-msg"), "We couldn't check that code. Try again.", "err"); });
+  });
+  $("code-copy").addEventListener("click", function () {
+    var b = $("code-copy");
+    try { navigator.clipboard.writeText(state.code).then(function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy code"; }, 1400); }); } catch (e) {}
+  });
+  $("code-forget").addEventListener("click", function () { saveCode(null); state.balance = null; refresh(); });
+
+  // On a phone, "Get the app" goes straight to that phone's store.
+  var ua = navigator.userAgent || "";
+  if (/iPhone|iPad|iPod/.test(ua)) $("app-link").href = IOS; else if (/Android/.test(ua)) $("app-link").href = AND;
+
+  // ---- start: returning from Stripe, or a normal visit ----
+  state.code = loadCode();
+  var params = new URLSearchParams(location.search);
+  var paid = params.get("paid"), cancelled = params.get("cancelled");
+  if (paid || cancelled) { try { history.replaceState(null, "", location.pathname); } catch (e) {} }
+  if (paid) {
+    say($("msg"), "Confirming your payment…");
+    api("POST", "/v1/web/confirm", { session_id: paid }).then(function (r) {
+      if (!r.ok) { say($("msg"), errorText(r), "err"); return refresh(); }
+      saveCode(r.data.code); try { localStorage.removeItem("fc_pending_code"); } catch (e) {}
+      state.balance = r.data.balance;
+      say($("msg"), "Payment received. Your scans are ready, and your access code is shown above. Save it.", "ok");
+      return refresh();
+    }).catch(function () { say($("msg"), "We couldn't confirm the payment yet. Reload this page in a minute; your code is on your receipt.", "err"); refresh(); });
+  } else {
+    if (cancelled) say($("msg"), "Checkout cancelled. You have not been charged.");
+    // Paid but never came back to this page (tab closed during checkout)? Pick the code up now.
+    var pending = null;
+    try { pending = localStorage.getItem("fc_pending_code"); } catch (e) {}
+    if (!state.code && pending && !cancelled) {
+      api("GET", "/v1/web/status?code=" + encodeURIComponent(pending)).then(function (r) {
+        if (r.ok && r.data.balance != null) { saveCode(pending); try { localStorage.removeItem("fc_pending_code"); } catch (e) {} }
+      }).catch(function () {}).then(refresh);
+    } else {
+      refresh();
+    }
+  }
+  render();
+})();
+</script>
+</body>
+</html>
